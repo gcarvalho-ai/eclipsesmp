@@ -6,122 +6,365 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EclipseSMP | Official Minecraft Network</title>
 <style>
-* { box-sizing: border-box; }
+:root {
+  --purple:#b58aff;
+  --deep:#101016;
+  --panel:#1b1b28;
+  --border:#393047;
+  --gold:#e8bd65;
+}
+* {box-sizing:border-box;scroll-behavior:smooth}
 body {
-  margin: 0;
-  background: #101116;
-  color: #f4f0e8;
-  font-family: Arial, sans-serif;
+  margin:0;background:var(--deep);color:#f4f0e8;
+  font-family:Arial,sans-serif;
 }
 header {
-  padding: 22px 7%;
-  background: #171a20;
-  border-bottom: 1px solid #7252a8;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
+  position:sticky;top:0;z-index:10;
+  padding:18px 6%;background:#15151eee;
+  border-bottom:1px solid #7252a8;
+  display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:15px;
+  backdrop-filter:blur(12px);
 }
-.logo { color: #c4a3ff; font-size: 25px; font-weight: bold; }
-nav a { color: #eee; text-decoration: none; margin: 8px; }
+.logo {font-size:24px;font-weight:bold;color:var(--purple)}
+nav {display:flex;flex-wrap:wrap;gap:18px}
+nav a {color:#eee;text-decoration:none;font-size:14px}
+nav a:hover {color:var(--purple)}
 .hero {
-  text-align: center;
-  padding: 110px 20px;
-  background: linear-gradient(#171526dd,#101116ee),
-  radial-gradient(circle at center,#6843a0,#15141e 70%);
+  min-height:570px;padding:130px 20px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  background:
+    radial-gradient(ellipse at 50% 30%,#58347a88,transparent 65%),
+    linear-gradient(135deg,#171526,#101016 70%);
+  position:relative;overflow:hidden;
 }
-.hero h1 { font-size: clamp(42px,8vw,76px); margin: 0; }
-.hero h1 span { color: #b58aff; }
-.hero p { color: #c8c1d4; font-size: 18px; }
-section { max-width: 1050px; margin: auto; padding: 55px 22px; }
-h2 { color: #c4a3ff; }
+.hero:before {
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    120deg,transparent 0 90px,#ffffff05 91px 92px);
+  animation:drift 15s linear infinite;
+}
+.hero-content {position:relative;z-index:1}
+.hero h1 {font-size:clamp(40px,7vw,82px);margin:0}
+.hero h1 span {color:var(--purple);text-shadow:0 0 30px #9d65ff88}
+.hero p {color:#d0c6df;font-size:18px}
+.tagline {letter-spacing:5px;color:var(--gold)!important}
+.main-button {
+  display:inline-block;margin:20px 8px;padding:14px 25px;
+  border-radius:8px;background:var(--purple);
+  color:#15111d;text-decoration:none;font-weight:bold;
+  transition:.25s;
+}
+.main-button:hover {transform:translateY(-4px);box-shadow:0 0 25px #a46bff88}
+.secondary-button {background:transparent;border:1px solid var(--purple);color:white}
+section {max-width:1150px;margin:auto;padding:65px 22px}
+h2 {color:var(--purple);font-size:29px}
+.section-sub {color:#aaa;margin-top:-10px;margin-bottom:28px}
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 18px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
 }
 .card {
-  background: #1b1d26;
-  border: 1px solid #393047;
-  border-radius: 14px;
-  padding: 22px;
+  background:linear-gradient(145deg,#20202d,#171720);
+  border:1px solid var(--border);border-radius:14px;
+  padding:24px;transition:.25s;
+}
+.card:hover {transform:translateY(-5px);border-color:var(--purple)}
+.card h3 {margin-top:0}
+.player-icon {font-size:35px}
+.rank-badge {
+  display:inline-block;padding:9px 15px;
+  border:1px solid #7252a8;border-radius:9px;
+  background:#30233f;font-weight:bold;
+}
+.rank-bronze {color:#d99b65}
+.rank-silver {color:#d9dce8}
+.rank-gold {color:#ffd45e}
+.rank-platinum {color:#83c9ff}
+.rank-diamond {color:#59d9ff}
+.rank-emerald {color:#59df9c}
+.rank-master {color:#ffe36b}
+.rank-champion {color:#ffb65e}
+.rank-legend {color:#f0b6ff}
+.rank-eclipse {color:#bd8cff;text-shadow:0 0 12px #a46bff}
+.gallery-box {
+  min-height:190px;border:1px dashed #7252a8;
+  border-radius:12px;display:flex;align-items:center;
+  justify-content:center;text-align:center;
+  background:#171521;color:#bba6d8;padding:20px;
+}
+.rule {padding:14px;border-bottom:1px solid #393047}
+.rule:last-child {border:0}
+.info-label {color:var(--purple);font-weight:bold}
+.hall-card {text-align:center}
+.trophy {font-size:48px}
+.announcement {border-left:4px solid var(--purple)}
+details {
+  background:var(--panel);padding:18px;margin:12px 0;
+  border-radius:10px;border:1px solid var(--border);
+}
+summary {cursor:pointer;font-weight:bold;color:var(--purple)}
+details p {color:#ccc;line-height:1.7}
+.advent-grid {
+  display:grid;grid-template-columns:repeat(6,1fr);gap:10px;
+}
+.advent-day {
+  min-height:85px;border:1px solid #7252a8;
+  border-radius:10px;background:#222033;
+  color:white;font-size:20px;font-weight:bold;cursor:pointer;
+  transition:.2s;
+}
+.advent-day:hover {background:#493365;transform:scale(1.04)}
+.advent-day:disabled {opacity:.4;cursor:not-allowed}
+#calendar-message {
+  margin-top:20px;padding:20px;background:var(--panel);
+  border-radius:10px;text-align:center;color:var(--gold);
 }
 footer {
-  text-align: center;
-  padding: 30px;
-  background: #171a20;
-  color: #aaa;
+  padding:35px 20px;background:#171720;
+  border-top:1px solid #493365;text-align:center;color:#aaa;
+}
+footer strong {color:var(--purple)}
+@keyframes drift {from{background-position:0 0}to{background-position:300px 300px}}
+@media(max-width:600px) {
+  header {justify-content:center}
+  nav {justify-content:center}
+  .advent-grid {grid-template-columns:repeat(4,1fr)}
+  .hero {min-height:450px;padding:90px 15px}
 }
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">🐉 ECLIPSESMP</div>
   <nav>
     <a href="#about">About</a>
     <a href="#players">Players</a>
     <a href="#ranks">Ranks</a>
+    <a href="#gallery">Bases</a>
+    <a href="#hall">Hall of Fame</a>
     <a href="#rules">Rules</a>
   </nav>
 </header>
 
 <div class="hero">
-  <h1>WELCOME TO <span>ECLIPSESMP</span></h1>
-  <p>BUILD. EXPLORE. SURVIVE.</p>
-  <p>A medieval world. An unforgettable adventure.</p>
+  <div class="hero-content">
+    <p class="tagline">BUILD. EXPLORE. SURVIVE.</p>
+    <h1>WELCOME TO <span>ECLIPSESMP</span></h1>
+    <p>A medieval world. An unforgettable adventure.</p>
+    <a class="main-button" href="#players">Explore the Kingdom</a>
+    <a class="main-button secondary-button" href="#about">Discover EclipseSMP</a>
+  </div>
 </div>
 
 <section id="about">
-  <h2>Welcome to our kingdom</h2>
-  <p>EclipseSMP is a Minecraft survival community built around adventure, creativity and friendship.</p>
+  <h2>⚔️ Welcome to our Kingdom</h2>
+  <p class="section-sub">A world waiting to be discovered.</p>
+  <div class="card">
+    <h3>The EclipseSMP Experience</h3>
+    <p>EclipseSMP is a Minecraft survival community built around adventure, creativity and friendship.</p>
+    <p>Build incredible bases, explore the world, make memories and become part of our kingdom.</p>
+    <p><span class="info-label">Our motto:</span> Build. Explore. Survive.</p>
+  </div>
 </section>
 
 <section id="players">
-  <h2>Our Players</h2>
+  <h2>👑 Our Players</h2>
+  <p class="section-sub">Meet the people of EclipseSMP.</p>
   <div class="cards">
     <div class="card">
-      <h3>👑 Eclipse2x</h3>
-      <p>ECLIPSE OWNER</p>
+      <div class="player-icon">👑</div>
+      <h3>Eclipse2x</h3>
+      <p class="info-label">ECLIPSE OWNER</p>
+      <p>Founder of the kingdom.</p>
     </div>
     <div class="card">
-      <h3>⚒️ realjuicejames</h3>
+      <div class="player-icon">⚒️</div>
+      <h3>realjuicejames</h3>
       <p>Community Player</p>
     </div>
     <div class="card">
-      <h3>⚒️ NUGGY54321</h3>
+      <div class="player-icon">⚒️</div>
+      <h3>NUGGY54321</h3>
       <p>Community Player</p>
     </div>
   </div>
 </section>
 
 <section id="ranks">
-  <h2>Rank Progression</h2>
+  <h2>🏆 Rank Progression</h2>
+  <p class="section-sub">Climb the ranks and become a legend.</p>
   <div class="cards">
-    <div class="card">🥉 Bronze — 0 XP</div>
-    <div class="card">🥈 Silver — 100 XP</div>
-    <div class="card">🥇 Gold — 250 XP</div>
-    <div class="card">💠 Platinum — 450 XP</div>
-    <div class="card">💎 Diamond — 700 XP</div>
-    <div class="card">💚 Emerald — 1,000 XP</div>
-    <div class="card">⭐ Master — 1,500 XP</div>
-    <div class="card">🏆 Champion — 2,200 XP</div>
-    <div class="card">👑 Legend — 3,000 XP</div>
-    <div class="card">🌑 Eclipse — 4,500 XP</div>
+    <div class="card"><span class="rank-badge rank-bronze">🥉 BRONZE</span><p>0 XP</p></div>
+    <div class="card"><span class="rank-badge rank-silver">🥈 SILVER</span><p>100 XP</p></div>
+    <div class="card"><span class="rank-badge rank-gold">🥇 GOLD</span><p>250 XP</p></div>
+    <div class="card"><span class="rank-badge rank-platinum">💠 PLATINUM</span><p>450 XP</p></div>
+    <div class="card"><span class="rank-badge rank-diamond">💎 DIAMOND</span><p>700 XP</p></div>
+    <div class="card"><span class="rank-badge rank-emerald">💚 EMERALD</span><p>1,000 XP</p></div>
+    <div class="card"><span class="rank-badge rank-master">⭐ MASTER</span><p>1,500 XP</p></div>
+    <div class="card"><span class="rank-badge rank-champion">🏆 CHAMPION</span><p>2,200 XP</p></div>
+    <div class="card"><span class="rank-badge rank-legend">👑 LEGEND</span><p>3,000 XP</p></div>
+    <div class="card"><span class="rank-badge rank-eclipse">🌑 ECLIPSE</span><p>4,500 XP</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>🏰 Player Bases</h2>
+  <p class="section-sub">Explore the creations of our kingdom.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Eclipse2x's Base</h3>
+      <div class="gallery-box">📷 Owner Base Screenshot<br>Coming soon</div>
+    </div>
+    <div class="card">
+      <h3>Community Bases</h3>
+      <div class="gallery-box">📷 Community Screenshot<br>Coming soon</div>
+    </div>
+  </div>
+</section>
+
+<section id="staff">
+  <h2>🛡️ Staff Directory</h2>
+  <p class="section-sub">The people responsible for our kingdom.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>👑 Eclipse2x</h3>
+      <p class="info-label">OWNER</p>
+      <p>Founder and owner of EclipseSMP.</p>
+    </div>
+  </div>
+</section>
+
+<section id="hall">
+  <h2>🏆 Hall of Fame</h2>
+  <p class="section-sub">A place for the greatest moments and achievements.</p>
+  <div class="cards">
+    <div class="card hall-card">
+      <div class="trophy">👑</div>
+      <h3>Founding Legend</h3>
+      <p>Eclipse2x</p>
+      <p>Founder of EclipseSMP.</p>
+    </div>
+    <div class="card hall-card">
+      <div class="trophy">🏅</div>
+      <h3>More Legends</h3>
+      <p>Future achievements will be celebrated here.</p>
+    </div>
+  </div>
+</section>
+
+<section id="announcements">
+  <h2>📜 Kingdom Announcements</h2>
+  <div class="card announcement">
+    <h3>Welcome to EclipseSMP!</h3>
+    <p>Our official website is now available. More kingdom updates are coming soon!</p>
+    <span class="info-label">Official Announcement</span>
   </div>
 </section>
 
 <section id="rules">
-  <h2>Server Rules</h2>
+  <h2>⚖️ Server Rules</h2>
+  <p class="section-sub">Respect the kingdom and its players.</p>
   <div class="card">
-    <p>Respect everyone.</p>
-    <p>No stealing or griefing.</p>
-    <p>No cheating or exploiting.</p>
-    <p>Have fun and respect the world.</p>
+    <div class="rule">🤝 Respect everyone.</div>
+    <div class="rule">🚫 No stealing or griefing.</div>
+    <div class="rule">🛡️ No cheating or exploiting.</div>
+    <div class="rule">🌍 Have fun and respect the world.</div>
   </div>
 </section>
 
+<section id="server">
+  <h2>🌐 Server Information</h2>
+  <div class="card">
+    <h3>Join the Kingdom</h3>
+    <p>Server Name: <strong>EclipseSMP</strong></p>
+    <p>Hosting: <strong>WiseHosting</strong></p>
+    <p>Server Address: <strong>Coming soon</strong></p>
+    <p>Game Version: <strong>Coming soon</strong></p>
+  </div>
+</section>
+
+<section id="advent">
+  <h2>🎄 Christmas Advent Calendar</h2>
+  <p class="section-sub">Discover a little Christmas surprise each day!</p>
+  <div class="advent-grid" id="advent-grid"></div>
+  <div id="calendar-message">Select an unlocked day to reveal its surprise!</div>
+</section>
+
+<section id="faq">
+  <h2>❓ Frequently Asked Questions</h2>
+  <details>
+    <summary>What is EclipseSMP?</summary>
+    <p>A Minecraft survival community focused on building, exploring and friendship.</p>
+  </details>
+  <details>
+    <summary>How do I join?</summary>
+    <p>Check the Server Information section for connection details when available.</p>
+  </details>
+  <details>
+    <summary>How do ranks work?</summary>
+    <p>Our rank progression uses XP milestones, from Bronze all the way to Eclipse.</p>
+  </details>
+  <details>
+    <summary>Can I have my base featured?</summary>
+    <p>Player bases can be featured in our gallery as the website grows.</p>
+  </details>
+</section>
+
 <footer>
-  ECLIPSESMP · BUILD. EXPLORE. SURVIVE.
+  <strong>🐉 ECLIPSESMP</strong>
+  <p>BUILD. EXPLORE. SURVIVE.</p>
+  <p>A kingdom built on adventure and friendship.</p>
+  <p>© 2026 EclipseSMP. All rights reserved.</p>
 </footer>
+
+<script>
+const messages = [
+"Day 1: Welcome to the Christmas kingdom!",
+"Day 2: May your adventures be legendary!",
+"Day 3: Build something incredible today!",
+"Day 4: The kingdom wishes you good luck!",
+"Day 5: Explore somewhere new!",
+"Day 6: Celebrate your greatest builds!",
+"Day 7: Friendship makes every adventure better!",
+"Day 8: A new legend begins!",
+"Day 9: Keep exploring!",
+"Day 10: Your kingdom awaits!",
+"Day 11: Make today legendary!",
+"Day 12: Halfway to Christmas!",
+"Day 13: Keep building!",
+"Day 14: Adventure never ends!",
+"Day 15: The kingdom grows stronger!",
+"Day 16: A legendary day awaits!",
+"Day 17: Keep making memories!",
+"Day 18: Your next adventure awaits!",
+"Day 19: The countdown continues!",
+"Day 20: Almost Christmas!",
+"Day 21: Three days to go!",
+"Day 22: Christmas is getting closer!",
+"Day 23: One more sleep!",
+"Day 24: MERRY CHRISTMAS FROM ECLIPSESMP!"
+];
+
+const grid = document.getElementById("advent-grid");
+const today = new Date();
+const unlocked = today.getMonth() === 11 ? today.getDate() : 0;
+
+messages.forEach((message,index) => {
+  const day = index + 1;
+  const button = document.createElement("button");
+  button.className = "advent-day";
+  button.textContent = day > unlocked ? "🔒" : "🎁 " + day;
+  button.disabled = day > unlocked;
+  button.setAttribute("aria-label","Christmas day " + day);
+  button.addEventListener("click", () => {
+    document.getElementById("calendar-message").textContent = message;
+  });
+  grid.appendChild(button);
+});
+</script>
+
 </body>
 </html>
