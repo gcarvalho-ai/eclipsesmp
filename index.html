@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EclipseSMP | Official Minecraft Network</title>
+
 <style>
 :root {
   --purple:#b58aff;
@@ -13,84 +14,215 @@
   --border:#393047;
   --gold:#e8bd65;
 }
-* {box-sizing:border-box;scroll-behavior:smooth}
+
+* {
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
 body {
-  margin:0;background:var(--deep);color:#f4f0e8;
+  margin:0;
+  background:var(--deep);
+  color:#f4f0e8;
   font-family:Arial,sans-serif;
 }
+
 header {
-  position:sticky;top:0;z-index:10;padding:18px 6%;
-  background:#15151eee;border-bottom:1px solid #7252a8;
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:15px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  padding:18px 6%;
+  background:#15151eee;
+  border-bottom:1px solid #7252a8;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
 }
-.logo {font-size:24px;font-weight:bold;color:var(--purple)}
-nav {display:flex;flex-wrap:wrap;gap:18px}
-nav a {color:#eee;text-decoration:none;font-size:14px}
-nav a:hover {color:var(--purple)}
+
+.logo {
+  font-size:24px;
+  font-weight:bold;
+  color:var(--purple);
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+nav a {
+  color:#eee;
+  text-decoration:none;
+  font-size:14px;
+}
+
+nav a:hover {
+  color:var(--purple);
+}
+
 .hero {
-  min-height:570px;padding:130px 20px;display:flex;
-  flex-direction:column;align-items:center;justify-content:center;
+  min-height:570px;
+  padding:130px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
   text-align:center;
-  background:radial-gradient(ellipse at 50% 30%,#58347a88,transparent 65%),
-  linear-gradient(135deg,#171526,#101016 70%);
-  position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%,#58347a88,transparent 65%),
+    linear-gradient(135deg,#171526,#101016 70%);
+  position:relative;
+  overflow:hidden;
 }
+
 .hero:before {
-  content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(120deg,transparent 0 90px,#ffffff05 91px 92px);
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    120deg,transparent 0 90px,#ffffff05 91px 92px
+  );
   animation:drift 15s linear infinite;
 }
-.hero-content {position:relative;z-index:3}
-.hero h1 {font-size:clamp(40px,7vw,82px);margin:0}
-.hero h1 span {color:var(--purple);text-shadow:0 0 30px #9d65ff88}
-.hero p {color:#d0c6df;font-size:18px}
-.tagline {letter-spacing:5px;color:var(--gold)!important}
-.main-button {
-  display:inline-block;margin:20px 8px;padding:14px 25px;
-  border-radius:8px;background:var(--purple);color:#15111d;
-  text-decoration:none;font-weight:bold;transition:.25s;
+
+.hero-content {
+  position:relative;
+  z-index:3;
 }
-.main-button:hover {transform:translateY(-4px);box-shadow:0 0 25px #a46bff88}
-.secondary-button {background:transparent;border:1px solid var(--purple);color:white}
+
+.hero h1 {
+  font-size:clamp(40px,7vw,82px);
+  margin:0;
+}
+
+.hero h1 span {
+  color:var(--purple);
+  text-shadow:0 0 30px #9d65ff88;
+}
+
+.hero p {
+  color:#d0c6df;
+  font-size:18px;
+}
+
+.tagline {
+  letter-spacing:5px;
+  color:var(--gold)!important;
+}
+
+.main-button {
+  display:inline-block;
+  margin:20px 8px;
+  padding:14px 25px;
+  border-radius:8px;
+  background:var(--purple);
+  color:#15111d;
+  text-decoration:none;
+  font-weight:bold;
+  transition:.25s;
+  border:0;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.main-button:hover {
+  transform:translateY(-4px);
+  box-shadow:0 0 25px #a46bff88;
+}
+
+.secondary-button {
+  background:transparent;
+  border:1px solid var(--purple);
+  color:white;
+}
 
 /* WALKING MINECRAFT CHARACTER */
+
 .walking-character {
-  position:absolute;bottom:0;left:-180px;z-index:2;
-  text-align:center;pointer-events:none;
+  position:absolute;
+  bottom:0;
+  left:-180px;
+  z-index:2;
+  text-align:center;
+  pointer-events:none;
   animation:characterWalk 18s linear infinite;
 }
+
 #skin_container {
-  width:150px;height:190px;display:block;
+  width:150px;
+  height:190px;
+  display:block;
   filter:drop-shadow(0 0 12px #a46bff);
 }
+
 .character-name {
-  color:#d0aaff;font-weight:bold;
-  text-shadow:0 0 12px #a46bff;margin-top:-12px;
+  color:#d0aaff;
+  font-weight:bold;
+  text-shadow:0 0 12px #a46bff;
+  margin-top:-12px;
 }
+
 @keyframes characterWalk {
   from {left:-180px}
   to {left:calc(100% + 180px)}
 }
-section {max-width:1150px;margin:auto;padding:65px 22px}
-h2 {color:var(--purple);font-size:29px}
-.section-sub {color:#aaa;margin-top:-10px;margin-bottom:28px}
+
+section {
+  max-width:1150px;
+  margin:auto;
+  padding:65px 22px;
+}
+
+h2 {
+  color:var(--purple);
+  font-size:29px;
+}
+
+.section-sub {
+  color:#aaa;
+  margin-top:-10px;
+  margin-bottom:28px;
+}
+
 .cards {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:18px;
 }
+
 .card {
   background:linear-gradient(145deg,#20202d,#171720);
-  border:1px solid var(--border);border-radius:14px;
-  padding:24px;transition:.25s;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  transition:.25s;
 }
-.card:hover {transform:translateY(-5px);border-color:var(--purple)}
-.card h3 {margin-top:0}
-.player-icon {font-size:35px}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--purple);
+}
+
+.card h3 {
+  margin-top:0;
+}
+
+.player-icon {
+  font-size:35px;
+}
+
 .rank-badge {
-  display:inline-block;padding:9px 15px;border:1px solid #7252a8;
-  border-radius:9px;background:#30233f;font-weight:bold;
+  display:inline-block;
+  padding:9px 15px;
+  border:1px solid #7252a8;
+  border-radius:9px;
+  background:#30233f;
+  font-weight:bold;
 }
+
 .rank-bronze {color:#d99b65}
 .rank-silver {color:#d9dce8}
 .rank-gold {color:#ffd45e}
@@ -100,77 +232,188 @@ h2 {color:var(--purple);font-size:29px}
 .rank-master {color:#ffe36b}
 .rank-champion {color:#ffb65e}
 .rank-legend {color:#f0b6ff}
-.rank-eclipse {color:#bd8cff;text-shadow:0 0 12px #a46bff}
-.gallery-box {
-  min-height:190px;border:1px dashed #7252a8;border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;background:#171521;color:#bba6d8;padding:20px;
+
+.rank-eclipse {
+  color:#bd8cff;
+  text-shadow:0 0 12px #a46bff;
 }
 
-/* CLICKABLE BASE GALLERY */
 .gallery-image-link {
-  display:block;padding:0;border:2px solid #7252a8;
-  border-radius:12px;overflow:hidden;background:#171521;
-  cursor:zoom-in;width:100%;transition:.25s;
+  display:block;
+  padding:0;
+  border:2px solid #7252a8;
+  border-radius:12px;
+  overflow:hidden;
+  background:#171521;
+  cursor:zoom-in;
+  width:100%;
+  transition:.25s;
 }
+
 .gallery-image-link:hover {
-  border-color:var(--purple);box-shadow:0 0 22px #a46bff55;
+  border-color:var(--purple);
+  box-shadow:0 0 22px #a46bff55;
   transform:translateY(-3px);
 }
+
 .gallery-image-link img {
-  display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;
+  display:block;
+  width:100%;
+  aspect-ratio:16 / 10;
+  object-fit:cover;
 }
-.gallery-caption {color:#bba6d8;margin:12px 0 0}
+
+.gallery-caption {
+  color:#bba6d8;
+  margin:12px 0 0;
+}
+
 .lightbox {
-  display:none;position:fixed;inset:0;z-index:100;padding:24px;
-  background:#08070df2;align-items:center;justify-content:center;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  padding:24px;
+  background:#08070df2;
+  align-items:center;
+  justify-content:center;
 }
-.lightbox.open {display:flex}
-.lightbox-content {max-width:min(100%,1000px);max-height:90vh;text-align:center}
+
+.lightbox.open {
+  display:flex;
+}
+
+.lightbox-content {
+  max-width:min(100%,1000px);
+  max-height:90vh;
+  text-align:center;
+}
+
 .lightbox img {
-  display:block;max-width:100%;max-height:78vh;margin:auto;
-  border:2px solid var(--purple);border-radius:12px;
+  display:block;
+  max-width:100%;
+  max-height:78vh;
+  margin:auto;
+  border:2px solid var(--purple);
+  border-radius:12px;
 }
-.lightbox p {color:#eee}
+
+.lightbox p {
+  color:#eee;
+}
+
 .lightbox-close {
-  position:absolute;top:18px;right:22px;
-  border:1px solid var(--purple);border-radius:8px;
-  background:#21182e;color:white;padding:10px 15px;
-  font-size:18px;cursor:pointer;
+  position:absolute;
+  top:18px;
+  right:22px;
+  border:1px solid var(--purple);
+  border-radius:8px;
+  background:#21182e;
+  color:white;
+  padding:10px 15px;
+  font-size:18px;
+  cursor:pointer;
 }
-.rule {padding:14px;border-bottom:1px solid #393047}
-.rule:last-child {border:0}
-.info-label {color:var(--purple);font-weight:bold}
-.hall-card {text-align:center}
-.trophy {font-size:48px}
-.announcement {border-left:4px solid var(--purple)}
-.advent-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+
+.rule {
+  padding:14px;
+  border-bottom:1px solid #393047;
+}
+
+.rule:last-child {
+  border:0;
+}
+
+.info-label {
+  color:var(--purple);
+  font-weight:bold;
+}
+
+.hall-card {
+  text-align:center;
+}
+
+.trophy {
+  font-size:48px;
+}
+
+.announcement {
+  border-left:4px solid var(--purple);
+}
+
+.advent-grid {
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:10px;
+}
+
 .advent-day {
-  min-height:85px;border:1px solid #7252a8;border-radius:10px;
-  background:#222033;color:white;font-size:20px;font-weight:bold;
-  cursor:pointer;transition:.2s;
+  min-height:85px;
+  border:1px solid #7252a8;
+  border-radius:10px;
+  background:#222033;
+  color:white;
+  font-size:20px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
 }
-.advent-day:hover {background:#493365;transform:scale(1.04)}
-.advent-day:disabled {opacity:.4;cursor:not-allowed}
+
+.advent-day:hover {
+  background:#493365;
+  transform:scale(1.04);
+}
+
+.advent-day:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
 #calendar-message {
-  margin-top:20px;padding:20px;background:var(--panel);
-  border-radius:10px;text-align:center;color:var(--gold);
+  margin-top:20px;
+  padding:20px;
+  background:var(--panel);
+  border-radius:10px;
+  text-align:center;
+  color:var(--gold);
 }
+
 details {
-  background:var(--panel);padding:18px;margin:12px 0;
-  border-radius:10px;border:1px solid var(--border);
+  background:var(--panel);
+  padding:18px;
+  margin:12px 0;
+  border-radius:10px;
+  border:1px solid var(--border);
 }
-summary {cursor:pointer;font-weight:bold;color:var(--purple)}
-details p {color:#ccc;line-height:1.7}
+
+summary {
+  cursor:pointer;
+  font-weight:bold;
+  color:var(--purple);
+}
+
+details p {
+  color:#ccc;
+  line-height:1.7;
+}
+
 footer {
-  padding:35px 20px;background:#171720;border-top:1px solid #493365;
-  text-align:center;color:#aaa;
+  padding:35px 20px;
+  background:#171720;
+  border-top:1px solid #493365;
+  text-align:center;
+  color:#aaa;
 }
-footer strong {color:var(--purple)}
+
+footer strong {
+  color:var(--purple);
+}
+
 @keyframes drift {
   from {background-position:0 0}
   to {background-position:300px 300px}
 }
+
 @media(max-width:600px) {
   header {justify-content:center}
   nav {justify-content:center}
@@ -180,6 +423,7 @@ footer strong {color:var(--purple)}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -189,8 +433,10 @@ footer strong {color:var(--purple)}
     <a href="#players">Players</a>
     <a href="#ranks">Ranks</a>
     <a href="#gallery">Bases</a>
+    <a href="#staff">Staff</a>
     <a href="#hall">Hall of Fame</a>
     <a href="#rules">Rules</a>
+    <a href="#server">Join</a>
   </nav>
 </header>
 
@@ -199,6 +445,7 @@ footer strong {color:var(--purple)}
     <canvas id="skin_container"></canvas>
     <div class="character-name">👑 ECLIPS2X</div>
   </div>
+
   <div class="hero-content">
     <p class="tagline">BUILD. EXPLORE. SURVIVE.</p>
     <h1>WELCOME TO <span>ECLIPSESMP</span></h1>
@@ -222,29 +469,36 @@ footer strong {color:var(--purple)}
 <section id="players">
   <h2>👑 Our Players</h2>
   <p class="section-sub">Meet the people of EclipseSMP.</p>
+
   <div class="cards">
+
     <div class="card">
       <div class="player-icon">👑</div>
       <h3>Eclipse2x</h3>
       <p class="info-label">ECLIPSE OWNER</p>
-      <p>Founder of the kingdom.</p>
+      <p>Founder and owner of the kingdom.</p>
     </div>
+
     <div class="card">
       <div class="player-icon">⚒️</div>
       <h3>realjuicejames</h3>
-      <p>Community Player</p>
+      <p class="info-label">DEVELOPER</p>
+      <p>Developer of EclipseSMP.</p>
     </div>
+
     <div class="card">
       <div class="player-icon">⚒️</div>
       <h3>NUGGY54321</h3>
       <p>Community Player</p>
     </div>
+
   </div>
 </section>
 
 <section id="ranks">
   <h2>🏆 Rank Progression</h2>
   <p class="section-sub">Climb the ranks and become a legend.</p>
+
   <div class="cards">
     <div class="card"><span class="rank-badge rank-bronze">🥉 BRONZE</span><p>0 XP</p></div>
     <div class="card"><span class="rank-badge rank-silver">🥈 SILVER</span><p>100 XP</p></div>
@@ -262,19 +516,21 @@ footer strong {color:var(--purple)}
 <section id="gallery">
   <h2>🏰 Player Bases</h2>
   <p class="section-sub">Explore the creations of our kingdom.</p>
+
   <div class="cards">
     <div class="card">
       <h3>Eclips2x's Base</h3>
       <button class="gallery-image-link" type="button"
-        onclick="openGalleryImage('base1.png', 'Eclips2x’s Base')">
+        onclick="openGalleryImage('base1.png','Eclips2x’s Base')">
         <img src="base1.png" alt="Eclips2x Minecraft base">
       </button>
       <p class="gallery-caption">Click the image to view it larger.</p>
     </div>
+
     <div class="card">
       <h3>Community Base</h3>
       <button class="gallery-image-link" type="button"
-        onclick="openGalleryImage('base2.png', 'Community Base')">
+        onclick="openGalleryImage('base2.png','Community Base')">
         <img src="base2.png" alt="Community Minecraft base">
       </button>
       <p class="gallery-caption">Click the image to view it larger.</p>
@@ -284,19 +540,31 @@ footer strong {color:var(--purple)}
 
 <section id="staff">
   <h2>🛡️ Staff Directory</h2>
-  <p class="section-sub">The people responsible for our kingdom.</p>
+  <p class="section-sub">Meet the people behind EclipseSMP.</p>
+
   <div class="cards">
+
     <div class="card">
-      <h3>👑 Eclipse2x</h3>
+      <div class="player-icon">👑</div>
+      <h3>Eclipse2x</h3>
       <p class="info-label">OWNER</p>
       <p>Founder and owner of EclipseSMP.</p>
     </div>
+
+    <div class="card">
+      <div class="player-icon">⚒️</div>
+      <h3>realjuicejames</h3>
+      <p class="info-label">DEVELOPER</p>
+      <p>Helps develop and improve EclipseSMP.</p>
+    </div>
+
   </div>
 </section>
 
 <section id="hall">
   <h2>🏆 Hall of Fame</h2>
   <p class="section-sub">A place for the greatest moments and achievements.</p>
+
   <div class="cards">
     <div class="card hall-card">
       <div class="trophy">👑</div>
@@ -304,6 +572,7 @@ footer strong {color:var(--purple)}
       <p>Eclipse2x</p>
       <p>Founder of EclipseSMP.</p>
     </div>
+
     <div class="card hall-card">
       <div class="trophy">🏅</div>
       <h3>More Legends</h3>
@@ -314,6 +583,7 @@ footer strong {color:var(--purple)}
 
 <section id="announcements">
   <h2>📜 Kingdom Announcements</h2>
+
   <div class="card announcement">
     <h3>Welcome to EclipseSMP!</h3>
     <p>Our official website is now available. More kingdom updates are coming soon!</p>
@@ -324,6 +594,7 @@ footer strong {color:var(--purple)}
 <section id="rules">
   <h2>⚖️ Server Rules</h2>
   <p class="section-sub">Respect the kingdom and its players.</p>
+
   <div class="card">
     <div class="rule">🤝 Respect everyone.</div>
     <div class="rule">🚫 No stealing or griefing.</div>
@@ -334,48 +605,71 @@ footer strong {color:var(--purple)}
 
 <section id="server">
   <h2>🌐 Server Information</h2>
+
   <div class="card">
-    <h3>Join the Kingdom</h3>
+    <h3>🐉 Join the Kingdom</h3>
     <p>Server Name: <strong>EclipseSMP</strong></p>
     <p>Hosting: <strong>WiseHosting</strong></p>
-    <p>Server Address: <strong>Coming soon</strong></p>
-    <p>Game Version: <strong>Coming soon</strong></p>
+    <p>Server Address: <strong>eclipse.shulker.com</strong></p>
+    <p>Game Version: <strong>26.4.1</strong></p>
+
+    <button class="main-button" onclick="copyServerIP()">
+      📋 Copy Server IP
+    </button>
+
+    <p id="copy-message" aria-live="polite"></p>
   </div>
 </section>
 
 <section id="advent">
   <h2>🎄 Christmas Advent Calendar</h2>
   <p class="section-sub">Discover a little Christmas surprise each day!</p>
+
   <div class="advent-grid" id="advent-grid"></div>
-  <div id="calendar-message">Select an unlocked day to reveal its surprise!</div>
+
+  <div id="calendar-message">
+    Select an unlocked day to reveal its surprise!
+  </div>
 </section>
 
 <section id="faq">
   <h2>❓ Frequently Asked Questions</h2>
+
   <details>
     <summary>What is EclipseSMP?</summary>
     <p>A Minecraft survival community focused on building, exploring and friendship.</p>
   </details>
+
   <details>
     <summary>How do I join?</summary>
-    <p>Check the Server Information section for connection details when available.</p>
+    <p>Use the server address eclipse.shulker.com and version 26.4.1.</p>
   </details>
+
   <details>
     <summary>How do ranks work?</summary>
     <p>Our rank progression uses XP milestones, from Bronze all the way to Eclipse.</p>
   </details>
+
   <details>
     <summary>Can I have my base featured?</summary>
     <p>Player bases can be featured in our gallery as the website grows.</p>
   </details>
 </section>
 
-<div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true"
-  aria-label="Enlarged base screenshot" onclick="closeGalleryImage()">
+<div class="lightbox" id="gallery-lightbox"
+  role="dialog" aria-modal="true"
+  aria-label="Enlarged base screenshot"
+  onclick="closeGalleryImage()">
+
   <button class="lightbox-close" type="button"
     onclick="closeGalleryImage()">✕ Close</button>
-  <div class="lightbox-content" onclick="event.stopPropagation()">
-    <img id="lightbox-image" src="" alt="Enlarged Minecraft base screenshot">
+
+  <div class="lightbox-content"
+    onclick="event.stopPropagation()">
+
+    <img id="lightbox-image" src=""
+      alt="Enlarged Minecraft base screenshot">
+
     <p id="lightbox-caption"></p>
   </div>
 </div>
@@ -388,34 +682,38 @@ footer strong {color:var(--purple)}
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js"></script>
+
 <script>
+
+/* CHRISTMAS ADVENT CALENDAR */
+
 const grid = document.getElementById("advent-grid");
 
 const messages = [
-"Welcome to the Christmas kingdom!",
-"May your adventures be legendary!",
-"Build something incredible today!",
-"The kingdom wishes you good luck!",
-"Explore somewhere new!",
-"Celebrate your greatest builds!",
-"Friendship makes every adventure better!",
-"A new legend begins!",
-"Keep exploring!",
-"Your kingdom awaits!",
-"Make today legendary!",
-"Halfway to Christmas!",
-"Keep building!",
-"Adventure never ends!",
-"The kingdom grows stronger!",
-"A legendary day awaits!",
-"Keep making memories!",
-"Your next adventure awaits!",
-"The countdown continues!",
-"Almost Christmas!",
-"Three days to go!",
-"Christmas is getting closer!",
-"One more sleep!",
-"MERRY CHRISTMAS FROM ECLIPSESMP!"
+  "Welcome to the Christmas kingdom!",
+  "May your adventures be legendary!",
+  "Build something incredible today!",
+  "The kingdom wishes you good luck!",
+  "Explore somewhere new!",
+  "Celebrate your greatest builds!",
+  "Friendship makes every adventure better!",
+  "A new legend begins!",
+  "Keep exploring!",
+  "Your kingdom awaits!",
+  "Make today legendary!",
+  "Halfway to Christmas!",
+  "Keep building!",
+  "Adventure never ends!",
+  "The kingdom grows stronger!",
+  "A legendary day awaits!",
+  "Keep making memories!",
+  "Your next adventure awaits!",
+  "The countdown continues!",
+  "Almost Christmas!",
+  "Three days to go!",
+  "Christmas is getting closer!",
+  "One more sleep!",
+  "MERRY CHRISTMAS FROM ECLIPSESMP!"
 ];
 
 const today = new Date();
@@ -424,50 +722,87 @@ const unlocked = today.getMonth() === 11 ? today.getDate() : 0;
 messages.forEach((message,index) => {
   const day = index + 1;
   const button = document.createElement("button");
+
   button.className = "advent-day";
   button.textContent = day > unlocked ? "🔒" : "🎁 " + day;
   button.disabled = day > unlocked;
+
   button.addEventListener("click", () => {
     document.getElementById("calendar-message").textContent = message;
   });
+
   grid.appendChild(button);
 });
 
-// CLICKABLE BASE GALLERY
-function openGalleryImage(imagePath, caption) {
+
+/* COPY SERVER IP */
+
+function copyServerIP() {
+  const ip = "eclipse.shulker.com";
+  const message = document.getElementById("copy-message");
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(ip)
+      .then(() => {
+        message.textContent = "✅ Server IP copied!";
+      })
+      .catch(() => {
+        message.textContent = "Server IP: " + ip;
+      });
+  } else {
+    message.textContent = "Server IP: " + ip;
+  }
+}
+
+
+/* CLICKABLE BASE GALLERY */
+
+function openGalleryImage(imagePath,caption) {
   const lightbox = document.getElementById("gallery-lightbox");
+
   document.getElementById("lightbox-image").src = imagePath;
   document.getElementById("lightbox-caption").textContent = caption;
+
   lightbox.classList.add("open");
 }
+
 function closeGalleryImage() {
   document.getElementById("gallery-lightbox").classList.remove("open");
   document.getElementById("lightbox-image").src = "";
 }
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeGalleryImage();
+
+document.addEventListener("keydown",(event) => {
+  if (event.key === "Escape") {
+    closeGalleryImage();
+  }
 });
 
-// LOAD YOUR ECLIPS2X SKIN
+
+/* LOAD YOUR ECLIPS2X SKIN */
+
 const canvas = document.getElementById("skin_container");
 
 if (window.skinview3d) {
   const viewer = new skinview3d.SkinViewer({
-    canvas: canvas,
-    width: 150,
-    height: 190
+    canvas:canvas,
+    width:150,
+    height:190
   });
 
-  viewer.loadSkin("./eclips2x-skin.png").then(() => {
-    viewer.animation = new skinview3d.WalkingAnimation();
-    viewer.animation.speed = 1.3;
-    viewer.autoRotate = false;
-    viewer.zoom = 0.8;
-    viewer.globalLight.intensity = 2;
-  }).catch(error => {
-    console.error("Could not load Eclips2x skin:", error);
-  });
+  viewer.loadSkin("./eclips2x-skin.png")
+    .then(() => {
+      viewer.animation = new skinview3d.WalkingAnimation();
+      viewer.animation.speed = 1.3;
+      viewer.autoRotate = false;
+      viewer.zoom = 0.8;
+      viewer.globalLight.intensity = 2;
+    })
+    .catch(error => {
+      console.error("Could not load Eclips2x skin:",error);
+    });
 }
+
 </script>
+
 </body>
 </html>
