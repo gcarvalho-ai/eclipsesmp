@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EclipseSMP | Official Minecraft Network</title>
-
 <style>
 :root {
   --purple:#b58aff;
@@ -14,203 +13,84 @@
   --border:#393047;
   --gold:#e8bd65;
 }
-
 * {box-sizing:border-box;scroll-behavior:smooth}
-
 body {
-  margin:0;
-  background:var(--deep);
-  color:#f4f0e8;
+  margin:0;background:var(--deep);color:#f4f0e8;
   font-family:Arial,sans-serif;
 }
-
 header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  padding:18px 6%;
-  background:#15151eee;
-  border-bottom:1px solid #7252a8;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
+  position:sticky;top:0;z-index:10;padding:18px 6%;
+  background:#15151eee;border-bottom:1px solid #7252a8;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:15px;
 }
-
-.logo {
-  font-size:24px;
-  font-weight:bold;
-  color:var(--purple);
-}
-
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:18px;
-}
-
-nav a {
-  color:#eee;
-  text-decoration:none;
-  font-size:14px;
-}
-
+.logo {font-size:24px;font-weight:bold;color:var(--purple)}
+nav {display:flex;flex-wrap:wrap;gap:18px}
+nav a {color:#eee;text-decoration:none;font-size:14px}
 nav a:hover {color:var(--purple)}
-
 .hero {
-  min-height:570px;
-  padding:130px 20px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
+  min-height:570px;padding:130px 20px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
   text-align:center;
-  background:
-    radial-gradient(ellipse at 50% 30%,#58347a88,transparent 65%),
-    linear-gradient(135deg,#171526,#101016 70%);
-  position:relative;
-  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 30%,#58347a88,transparent 65%),
+  linear-gradient(135deg,#171526,#101016 70%);
+  position:relative;overflow:hidden;
 }
-
 .hero:before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:repeating-linear-gradient(
-    120deg,transparent 0 90px,#ffffff05 91px 92px
-  );
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(120deg,transparent 0 90px,#ffffff05 91px 92px);
   animation:drift 15s linear infinite;
 }
-
-.hero-content {
-  position:relative;
-  z-index:3;
-}
-
-.hero h1 {
-  font-size:clamp(40px,7vw,82px);
-  margin:0;
-}
-
-.hero h1 span {
-  color:var(--purple);
-  text-shadow:0 0 30px #9d65ff88;
-}
-
-.hero p {
-  color:#d0c6df;
-  font-size:18px;
-}
-
-.tagline {
-  letter-spacing:5px;
-  color:var(--gold)!important;
-}
-
+.hero-content {position:relative;z-index:3}
+.hero h1 {font-size:clamp(40px,7vw,82px);margin:0}
+.hero h1 span {color:var(--purple);text-shadow:0 0 30px #9d65ff88}
+.hero p {color:#d0c6df;font-size:18px}
+.tagline {letter-spacing:5px;color:var(--gold)!important}
 .main-button {
-  display:inline-block;
-  margin:20px 8px;
-  padding:14px 25px;
-  border-radius:8px;
-  background:var(--purple);
-  color:#15111d;
-  text-decoration:none;
-  font-weight:bold;
-  transition:.25s;
+  display:inline-block;margin:20px 8px;padding:14px 25px;
+  border-radius:8px;background:var(--purple);color:#15111d;
+  text-decoration:none;font-weight:bold;transition:.25s;
 }
+.main-button:hover {transform:translateY(-4px);box-shadow:0 0 25px #a46bff88}
+.secondary-button {background:transparent;border:1px solid var(--purple);color:white}
 
-.main-button:hover {
-  transform:translateY(-4px);
-  box-shadow:0 0 25px #a46bff88;
-}
-
-.secondary-button {
-  background:transparent;
-  border:1px solid var(--purple);
-  color:white;
-}
-
-/* ECLIPS2X 3D CHARACTER */
-
+/* WALKING MINECRAFT CHARACTER */
 .walking-character {
-  position:absolute;
-  bottom:0;
-  left:-180px;
-  z-index:2;
-  text-align:center;
-  pointer-events:none;
+  position:absolute;bottom:0;left:-180px;z-index:2;
+  text-align:center;pointer-events:none;
   animation:characterWalk 18s linear infinite;
 }
-
 #skin_container {
-  width:150px;
-  height:190px;
-  display:block;
+  width:150px;height:190px;display:block;
   filter:drop-shadow(0 0 12px #a46bff);
 }
-
 .character-name {
-  color:#d0aaff;
-  font-weight:bold;
-  text-shadow:0 0 12px #a46bff;
-  margin-top:-12px;
+  color:#d0aaff;font-weight:bold;
+  text-shadow:0 0 12px #a46bff;margin-top:-12px;
 }
-
 @keyframes characterWalk {
   from {left:-180px}
   to {left:calc(100% + 180px)}
 }
-
-section {
-  max-width:1150px;
-  margin:auto;
-  padding:65px 22px;
-}
-
-h2 {
-  color:var(--purple);
-  font-size:29px;
-}
-
-.section-sub {
-  color:#aaa;
-  margin-top:-10px;
-  margin-bottom:28px;
-}
-
+section {max-width:1150px;margin:auto;padding:65px 22px}
+h2 {color:var(--purple);font-size:29px}
+.section-sub {color:#aaa;margin-top:-10px;margin-bottom:28px}
 .cards {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:18px;
 }
-
 .card {
   background:linear-gradient(145deg,#20202d,#171720);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:24px;
-  transition:.25s;
+  border:1px solid var(--border);border-radius:14px;
+  padding:24px;transition:.25s;
 }
-
-.card:hover {
-  transform:translateY(-5px);
-  border-color:var(--purple);
-}
-
+.card:hover {transform:translateY(-5px);border-color:var(--purple)}
 .card h3 {margin-top:0}
-
 .player-icon {font-size:35px}
-
 .rank-badge {
-  display:inline-block;
-  padding:9px 15px;
-  border:1px solid #7252a8;
-  border-radius:9px;
-  background:#30233f;
-  font-weight:bold;
+  display:inline-block;padding:9px 15px;border:1px solid #7252a8;
+  border-radius:9px;background:#30233f;font-weight:bold;
 }
-
 .rank-bronze {color:#d99b65}
 .rank-silver {color:#d9dce8}
 .rank-gold {color:#ffd45e}
@@ -220,127 +100,86 @@ h2 {
 .rank-master {color:#ffe36b}
 .rank-champion {color:#ffb65e}
 .rank-legend {color:#f0b6ff}
-.rank-eclipse {
-  color:#bd8cff;
-  text-shadow:0 0 12px #a46bff;
-}
-
+.rank-eclipse {color:#bd8cff;text-shadow:0 0 12px #a46bff}
 .gallery-box {
-  min-height:190px;
-  border:1px dashed #7252a8;
-  border-radius:12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  background:#171521;
-  color:#bba6d8;
-  padding:20px;
+  min-height:190px;border:1px dashed #7252a8;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;background:#171521;color:#bba6d8;padding:20px;
 }
 
-.rule {
-  padding:14px;
-  border-bottom:1px solid #393047;
+/* CLICKABLE BASE GALLERY */
+.gallery-image-link {
+  display:block;padding:0;border:2px solid #7252a8;
+  border-radius:12px;overflow:hidden;background:#171521;
+  cursor:zoom-in;width:100%;transition:.25s;
 }
-
+.gallery-image-link:hover {
+  border-color:var(--purple);box-shadow:0 0 22px #a46bff55;
+  transform:translateY(-3px);
+}
+.gallery-image-link img {
+  display:block;width:100%;aspect-ratio:16 / 10;object-fit:cover;
+}
+.gallery-caption {color:#bba6d8;margin:12px 0 0}
+.lightbox {
+  display:none;position:fixed;inset:0;z-index:100;padding:24px;
+  background:#08070df2;align-items:center;justify-content:center;
+}
+.lightbox.open {display:flex}
+.lightbox-content {max-width:min(100%,1000px);max-height:90vh;text-align:center}
+.lightbox img {
+  display:block;max-width:100%;max-height:78vh;margin:auto;
+  border:2px solid var(--purple);border-radius:12px;
+}
+.lightbox p {color:#eee}
+.lightbox-close {
+  position:absolute;top:18px;right:22px;
+  border:1px solid var(--purple);border-radius:8px;
+  background:#21182e;color:white;padding:10px 15px;
+  font-size:18px;cursor:pointer;
+}
+.rule {padding:14px;border-bottom:1px solid #393047}
 .rule:last-child {border:0}
-
-.info-label {
-  color:var(--purple);
-  font-weight:bold;
-}
-
+.info-label {color:var(--purple);font-weight:bold}
 .hall-card {text-align:center}
 .trophy {font-size:48px}
-
-.announcement {
-  border-left:4px solid var(--purple);
-}
-
-.advent-grid {
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:10px;
-}
-
+.announcement {border-left:4px solid var(--purple)}
+.advent-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .advent-day {
-  min-height:85px;
-  border:1px solid #7252a8;
-  border-radius:10px;
-  background:#222033;
-  color:white;
-  font-size:20px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
+  min-height:85px;border:1px solid #7252a8;border-radius:10px;
+  background:#222033;color:white;font-size:20px;font-weight:bold;
+  cursor:pointer;transition:.2s;
 }
-
-.advent-day:hover {
-  background:#493365;
-  transform:scale(1.04);
-}
-
-.advent-day:disabled {
-  opacity:.4;
-  cursor:not-allowed;
-}
-
+.advent-day:hover {background:#493365;transform:scale(1.04)}
+.advent-day:disabled {opacity:.4;cursor:not-allowed}
 #calendar-message {
-  margin-top:20px;
-  padding:20px;
-  background:var(--panel);
-  border-radius:10px;
-  text-align:center;
-  color:var(--gold);
+  margin-top:20px;padding:20px;background:var(--panel);
+  border-radius:10px;text-align:center;color:var(--gold);
 }
-
 details {
-  background:var(--panel);
-  padding:18px;
-  margin:12px 0;
-  border-radius:10px;
-  border:1px solid var(--border);
+  background:var(--panel);padding:18px;margin:12px 0;
+  border-radius:10px;border:1px solid var(--border);
 }
-
-summary {
-  cursor:pointer;
-  font-weight:bold;
-  color:var(--purple);
-}
-
-details p {
-  color:#ccc;
-  line-height:1.7;
-}
-
+summary {cursor:pointer;font-weight:bold;color:var(--purple)}
+details p {color:#ccc;line-height:1.7}
 footer {
-  padding:35px 20px;
-  background:#171720;
-  border-top:1px solid #493365;
-  text-align:center;
-  color:#aaa;
+  padding:35px 20px;background:#171720;border-top:1px solid #493365;
+  text-align:center;color:#aaa;
 }
-
 footer strong {color:var(--purple)}
-
 @keyframes drift {
   from {background-position:0 0}
   to {background-position:300px 300px}
 }
-
 @media(max-width:600px) {
   header {justify-content:center}
   nav {justify-content:center}
   .advent-grid {grid-template-columns:repeat(4,1fr)}
   .hero {min-height:450px;padding:90px 15px}
-  #skin_container {
-    width:110px;
-    height:145px;
-  }
+  #skin_container {width:110px;height:145px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -356,13 +195,10 @@ footer strong {color:var(--purple)}
 </header>
 
 <div class="hero">
-
-  <!-- YOUR 3D MINECRAFT CHARACTER -->
   <div class="walking-character">
     <canvas id="skin_container"></canvas>
     <div class="character-name">👑 ECLIPS2X</div>
   </div>
-
   <div class="hero-content">
     <p class="tagline">BUILD. EXPLORE. SURVIVE.</p>
     <h1>WELCOME TO <span>ECLIPSESMP</span></h1>
@@ -428,12 +264,20 @@ footer strong {color:var(--purple)}
   <p class="section-sub">Explore the creations of our kingdom.</p>
   <div class="cards">
     <div class="card">
-      <h3>Eclipse2x's Base</h3>
-      <div class="gallery-box">📷 Owner Base Screenshot<br>Coming soon</div>
+      <h3>Eclips2x's Base</h3>
+      <button class="gallery-image-link" type="button"
+        onclick="openGalleryImage('base1.png', 'Eclips2x’s Base')">
+        <img src="base1.png" alt="Eclips2x Minecraft base">
+      </button>
+      <p class="gallery-caption">Click the image to view it larger.</p>
     </div>
     <div class="card">
-      <h3>Community Bases</h3>
-      <div class="gallery-box">📷 Community Screenshot<br>Coming soon</div>
+      <h3>Community Base</h3>
+      <button class="gallery-image-link" type="button"
+        onclick="openGalleryImage('base2.png', 'Community Base')">
+        <img src="base2.png" alt="Community Minecraft base">
+      </button>
+      <p class="gallery-caption">Click the image to view it larger.</p>
     </div>
   </div>
 </section>
@@ -526,6 +370,16 @@ footer strong {color:var(--purple)}
   </details>
 </section>
 
+<div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true"
+  aria-label="Enlarged base screenshot" onclick="closeGalleryImage()">
+  <button class="lightbox-close" type="button"
+    onclick="closeGalleryImage()">✕ Close</button>
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <img id="lightbox-image" src="" alt="Enlarged Minecraft base screenshot">
+    <p id="lightbox-caption"></p>
+  </div>
+</div>
+
 <footer>
   <strong>🐉 ECLIPSESMP</strong>
   <p>BUILD. EXPLORE. SURVIVE.</p>
@@ -533,9 +387,7 @@ footer strong {color:var(--purple)}
   <p>© 2026 EclipseSMP. All rights reserved.</p>
 </footer>
 
-<!-- 3D MINECRAFT CHARACTER LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js"></script>
-
 <script>
 const grid = document.getElementById("advent-grid");
 
@@ -572,16 +424,28 @@ const unlocked = today.getMonth() === 11 ? today.getDate() : 0;
 messages.forEach((message,index) => {
   const day = index + 1;
   const button = document.createElement("button");
-
   button.className = "advent-day";
   button.textContent = day > unlocked ? "🔒" : "🎁 " + day;
   button.disabled = day > unlocked;
-
   button.addEventListener("click", () => {
     document.getElementById("calendar-message").textContent = message;
   });
-
   grid.appendChild(button);
+});
+
+// CLICKABLE BASE GALLERY
+function openGalleryImage(imagePath, caption) {
+  const lightbox = document.getElementById("gallery-lightbox");
+  document.getElementById("lightbox-image").src = imagePath;
+  document.getElementById("lightbox-caption").textContent = caption;
+  lightbox.classList.add("open");
+}
+function closeGalleryImage() {
+  document.getElementById("gallery-lightbox").classList.remove("open");
+  document.getElementById("lightbox-image").src = "";
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeGalleryImage();
 });
 
 // LOAD YOUR ECLIPS2X SKIN
@@ -605,6 +469,5 @@ if (window.skinview3d) {
   });
 }
 </script>
-
 </body>
 </html>
