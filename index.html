@@ -63,6 +63,8 @@ nav a:hover {
   color:var(--purple);
 }
 
+/* HERO */
+
 .hero {
   min-height:570px;
   padding:130px 20px;
@@ -139,7 +141,7 @@ nav a:hover {
   color:white;
 }
 
-/* WALKING MINECRAFT CHARACTER */
+/* WALKING CHARACTER */
 
 .walking-character {
   position:absolute;
@@ -169,6 +171,8 @@ nav a:hover {
   from {left:-180px}
   to {left:calc(100% + 180px)}
 }
+
+/* GENERAL SECTIONS */
 
 section {
   max-width:1150px;
@@ -210,11 +214,7 @@ h2 {
   margin-top:0;
 }
 
-.player-icon {
-  font-size:35px;
-}
-
-/* MINECRAFT PLAYER AVATARS */
+/* PLAYER AVATARS */
 
 .avatar-frame {
   width:112px;
@@ -237,12 +237,32 @@ h2 {
   image-rendering:pixelated;
 }
 
-.avatar-fallback {
-  width:100%;
-  height:100%;
-  display:none;
-  place-items:center;
-  font-size:48px;
+/* YOUR ACTUAL ECLIPSE2X SKIN */
+
+.avatar-head {
+  width:90px;
+  height:90px;
+  position:relative;
+  background:#493365;
+  image-rendering:pixelated;
+}
+
+.avatar-head::before,
+.avatar-head::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:url("./eclips2x-skin.png");
+  background-size:800% 800%;
+  background-repeat:no-repeat;
+}
+
+.avatar-head::before {
+  background-position:14.2857% 14.2857%;
+}
+
+.avatar-head::after {
+  background-position:71.4286% 14.2857%;
 }
 
 .player-role {
@@ -250,7 +270,14 @@ h2 {
   font-weight:bold;
   letter-spacing:1px;
   font-size:13px;
+  text-transform:uppercase;
 }
+
+.player-icon {
+  font-size:35px;
+}
+
+/* RANK BADGES */
 
 .rank-badge {
   display:inline-block;
@@ -270,10 +297,13 @@ h2 {
 .rank-master {color:#ffe36b}
 .rank-champion {color:#ffb65e}
 .rank-legend {color:#f0b6ff}
+
 .rank-eclipse {
   color:#bd8cff;
   text-shadow:0 0 12px #a46bff;
 }
+
+/* BASE GALLERY */
 
 .gallery-image-link {
   display:block;
@@ -304,6 +334,8 @@ h2 {
   color:#bba6d8;
   margin:12px 0 0;
 }
+
+/* IMAGE LIGHTBOX */
 
 .lightbox {
   display:none;
@@ -352,6 +384,8 @@ h2 {
   cursor:pointer;
 }
 
+/* OTHER SECTIONS */
+
 .rule {
   padding:14px;
   border-bottom:1px solid #393047;
@@ -377,6 +411,8 @@ h2 {
 .announcement {
   border-left:4px solid var(--purple);
 }
+
+/* CHRISTMAS CALENDAR */
 
 .advent-grid {
   display:grid;
@@ -415,6 +451,8 @@ h2 {
   color:var(--gold);
 }
 
+/* FAQ */
+
 details {
   background:var(--panel);
   padding:18px;
@@ -433,6 +471,8 @@ details p {
   color:#ccc;
   line-height:1.7;
 }
+
+/* FOOTER */
 
 footer {
   padding:35px 20px;
@@ -463,8 +503,11 @@ footer strong {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
   <div class="logo">🐉 ECLIPSESMP</div>
+
   <nav>
     <a href="#about">About</a>
     <a href="#players">Players</a>
@@ -477,7 +520,10 @@ footer strong {
   </nav>
 </header>
 
+<!-- HERO -->
+
 <div class="hero">
+
   <div class="walking-character">
     <canvas id="skin_container"></canvas>
     <div class="character-name">👑 ECLIPS2X</div>
@@ -485,270 +531,551 @@ footer strong {
 
   <div class="hero-content">
     <p class="tagline">BUILD. EXPLORE. SURVIVE.</p>
+
     <h1>WELCOME TO <span>ECLIPSESMP</span></h1>
+
     <p>A medieval world. An unforgettable adventure.</p>
-    <a class="main-button" href="#players">Explore the Kingdom</a>
-    <a class="main-button secondary-button" href="#about">Discover EclipseSMP</a>
+
+    <a class="main-button" href="#players">
+      Explore the Kingdom
+    </a>
+
+    <a class="main-button secondary-button" href="#about">
+      Discover EclipseSMP
+    </a>
   </div>
+
 </div>
 
+<!-- ABOUT -->
+
 <section id="about">
+
   <h2>⚔️ Welcome to our Kingdom</h2>
+
   <p class="section-sub">A world waiting to be discovered.</p>
 
   <div class="card">
     <h3>The EclipseSMP Experience</h3>
-    <p>EclipseSMP is a Minecraft survival community built around adventure, creativity and friendship.</p>
-    <p>Build incredible bases, explore the world, make memories and become part of our kingdom.</p>
-    <p><span class="info-label">Our motto:</span> Build. Explore. Survive.</p>
+
+    <p>
+      EclipseSMP is a Minecraft survival community
+      built around adventure, creativity and friendship.
+    </p>
+
+    <p>
+      Build incredible bases, explore the world,
+      make memories and become part of our kingdom.
+    </p>
+
+    <p>
+      <span class="info-label">Our motto:</span>
+      Build. Explore. Survive.
+    </p>
   </div>
+
 </section>
 
+<!-- PLAYERS -->
+
 <section id="players">
+
   <h2>👑 Our Players</h2>
-  <p class="section-sub">Meet the people of EclipseSMP.</p>
+
+  <p class="section-sub">
+    Meet the people of EclipseSMP.
+  </p>
 
   <div class="cards">
 
-    <div class="card">
-      <div class="avatar-frame">
-        <img
-          src="https://mc-heads.net/avatar/Eclipse2x/120"
-          alt="Eclipse2x Minecraft avatar"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-        <div class="avatar-fallback">👑</div>
-      </div>
-      <h3>Eclipse2x</h3>
-      <p class="player-role">👑 ECLIPSE OWNER</p>
-      <p>Founder and owner of the kingdom.</p>
-    </div>
+    <!-- OWNER -->
 
     <div class="card">
+
       <div class="avatar-frame">
+
+        <div class="avatar-head"
+          role="img"
+          aria-label="Eclipse2x custom Minecraft skin">
+        </div>
+
+      </div>
+
+      <h3>Eclipse2x</h3>
+
+      <p class="player-role">👑 ECLIPSE OWNER</p>
+
+      <p>Founder and owner of the kingdom.</p>
+
+    </div>
+
+    <!-- DEVELOPER -->
+
+    <div class="card">
+
+      <div class="avatar-frame">
+
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-        <div class="avatar-fallback">⚒️</div>
+
+        <div class="player-icon"
+          style="display:none">⚒️</div>
+
       </div>
+
       <h3>realjuicejames</h3>
+
       <p class="player-role">⚒️ DEVELOPER</p>
+
       <p>Developer of EclipseSMP.</p>
+
     </div>
 
+    <!-- COMMUNITY PLAYER -->
+
     <div class="card">
+
       <div class="avatar-frame">
+
         <img
           src="https://mc-heads.net/avatar/NUGGY54321/120"
           alt="NUGGY54321 Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-        <div class="avatar-fallback">⚒️</div>
+
+        <div class="player-icon"
+          style="display:none">⚒️</div>
+
       </div>
+
       <h3>NUGGY54321</h3>
+
       <p>Community Player</p>
+
       <p>A member of the EclipseSMP community.</p>
+
     </div>
 
   </div>
+
 </section>
+
+<!-- RANKS -->
 
 <section id="ranks">
+
   <h2>🏆 Rank Progression</h2>
-  <p class="section-sub">Climb the ranks and become a legend.</p>
+
+  <p class="section-sub">
+    Climb the ranks and become a legend.
+  </p>
 
   <div class="cards">
-    <div class="card"><span class="rank-badge rank-bronze">🥉 BRONZE</span><p>0 XP</p></div>
-    <div class="card"><span class="rank-badge rank-silver">🥈 SILVER</span><p>100 XP</p></div>
-    <div class="card"><span class="rank-badge rank-gold">🥇 GOLD</span><p>250 XP</p></div>
-    <div class="card"><span class="rank-badge rank-platinum">💠 PLATINUM</span><p>450 XP</p></div>
-    <div class="card"><span class="rank-badge rank-diamond">💎 DIAMOND</span><p>700 XP</p></div>
-    <div class="card"><span class="rank-badge rank-emerald">💚 EMERALD</span><p>1,000 XP</p></div>
-    <div class="card"><span class="rank-badge rank-master">⭐ MASTER</span><p>1,500 XP</p></div>
-    <div class="card"><span class="rank-badge rank-champion">🏆 CHAMPION</span><p>2,200 XP</p></div>
-    <div class="card"><span class="rank-badge rank-legend">👑 LEGEND</span><p>3,000 XP</p></div>
-    <div class="card"><span class="rank-badge rank-eclipse">🌑 ECLIPSE</span><p>4,500 XP</p></div>
+
+    <div class="card">
+      <span class="rank-badge rank-bronze">🥉 BRONZE</span>
+      <p>0 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-silver">🥈 SILVER</span>
+      <p>100 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-gold">🥇 GOLD</span>
+      <p>250 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-platinum">💠 PLATINUM</span>
+      <p>450 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-diamond">💎 DIAMOND</span>
+      <p>700 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-emerald">💚 EMERALD</span>
+      <p>1,000 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-master">⭐ MASTER</span>
+      <p>1,500 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-champion">🏆 CHAMPION</span>
+      <p>2,200 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-legend">👑 LEGEND</span>
+      <p>3,000 XP</p>
+    </div>
+
+    <div class="card">
+      <span class="rank-badge rank-eclipse">🌑 ECLIPSE</span>
+      <p>4,500 XP</p>
+    </div>
+
   </div>
+
 </section>
+
+<!-- PLAYER BASES -->
 
 <section id="gallery">
+
   <h2>🏰 Player Bases</h2>
-  <p class="section-sub">Explore the creations of our kingdom.</p>
+
+  <p class="section-sub">
+    Explore the creations of our kingdom.
+  </p>
 
   <div class="cards">
+
     <div class="card">
+
       <h3>Eclips2x's Base</h3>
-      <button class="gallery-image-link" type="button"
+
+      <button class="gallery-image-link"
+        type="button"
         onclick="openGalleryImage('base1.png','Eclips2x’s Base')">
-        <img src="base1.png" alt="Eclips2x Minecraft base">
+
+        <img
+          src="base1.png"
+          alt="Eclips2x Minecraft base">
+
       </button>
-      <p class="gallery-caption">Click the image to view it larger.</p>
+
+      <p class="gallery-caption">
+        Click the image to view it larger.
+      </p>
+
     </div>
 
     <div class="card">
+
       <h3>Community Base</h3>
-      <button class="gallery-image-link" type="button"
+
+      <button class="gallery-image-link"
+        type="button"
         onclick="openGalleryImage('base2.png','Community Base')">
-        <img src="base2.png" alt="Community Minecraft base">
+
+        <img
+          src="base2.png"
+          alt="Community Minecraft base">
+
       </button>
-      <p class="gallery-caption">Click the image to view it larger.</p>
+
+      <p class="gallery-caption">
+        Click the image to view it larger.
+      </p>
+
     </div>
+
   </div>
+
 </section>
 
+<!-- STAFF DIRECTORY -->
+
 <section id="staff">
+
   <h2>🛡️ Staff Directory</h2>
-  <p class="section-sub">Meet the people behind EclipseSMP.</p>
+
+  <p class="section-sub">
+    Meet the people behind EclipseSMP.
+  </p>
 
   <div class="cards">
 
-    <div class="card">
-      <div class="avatar-frame">
-        <img
-          src="https://mc-heads.net/avatar/Eclipse2x/120"
-          alt="Eclipse2x Minecraft avatar"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-        <div class="avatar-fallback">👑</div>
-      </div>
-      <h3>Eclipse2x</h3>
-      <p class="player-role">👑 OWNER</p>
-      <p>Founder and owner of EclipseSMP.</p>
-    </div>
+    <!-- OWNER -->
 
     <div class="card">
+
       <div class="avatar-frame">
+
+        <div class="avatar-head"
+          role="img"
+          aria-label="Eclipse2x custom Minecraft skin">
+        </div>
+
+      </div>
+
+      <h3>Eclipse2x</h3>
+
+      <p class="player-role">👑 OWNER</p>
+
+      <p>Founder and owner of EclipseSMP.</p>
+
+    </div>
+
+    <!-- DEVELOPER -->
+
+    <div class="card">
+
+      <div class="avatar-frame">
+
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-        <div class="avatar-fallback">⚒️</div>
+
+        <div class="player-icon"
+          style="display:none">⚒️</div>
+
       </div>
+
       <h3>realjuicejames</h3>
+
       <p class="player-role">⚒️ DEVELOPER</p>
+
       <p>Helps develop and improve EclipseSMP.</p>
+
     </div>
 
   </div>
+
 </section>
+
+<!-- HALL OF FAME -->
 
 <section id="hall">
+
   <h2>🏆 Hall of Fame</h2>
-  <p class="section-sub">A place for the greatest moments and achievements.</p>
+
+  <p class="section-sub">
+    A place for the greatest moments and achievements.
+  </p>
 
   <div class="cards">
+
     <div class="card hall-card">
+
       <div class="trophy">👑</div>
+
       <h3>Founding Legend</h3>
+
       <p>Eclipse2x</p>
+
       <p>Founder of EclipseSMP.</p>
+
     </div>
 
     <div class="card hall-card">
+
       <div class="trophy">🏅</div>
+
       <h3>More Legends</h3>
+
       <p>Future achievements will be celebrated here.</p>
+
     </div>
+
   </div>
+
 </section>
 
+<!-- ANNOUNCEMENTS -->
+
 <section id="announcements">
+
   <h2>📜 Kingdom Announcements</h2>
 
   <div class="card announcement">
+
     <h3>Welcome to EclipseSMP!</h3>
-    <p>Our official website is now available. More kingdom updates are coming soon!</p>
-    <span class="info-label">Official Announcement</span>
+
+    <p>
+      Our official website is now available.
+      More kingdom updates are coming soon!
+    </p>
+
+    <span class="info-label">
+      Official Announcement
+    </span>
+
   </div>
+
 </section>
+
+<!-- RULES -->
 
 <section id="rules">
+
   <h2>⚖️ Server Rules</h2>
-  <p class="section-sub">Respect the kingdom and its players.</p>
+
+  <p class="section-sub">
+    Respect the kingdom and its players.
+  </p>
 
   <div class="card">
+
     <div class="rule">🤝 Respect everyone.</div>
+
     <div class="rule">🚫 No stealing or griefing.</div>
+
     <div class="rule">🛡️ No cheating or exploiting.</div>
+
     <div class="rule">🌍 Have fun and respect the world.</div>
+
   </div>
+
 </section>
 
+<!-- SERVER INFORMATION -->
+
 <section id="server">
+
   <h2>🌐 Server Information</h2>
 
   <div class="card">
-    <h3>🐉 Join the Kingdom</h3>
-    <p>Server Name: <strong>EclipseSMP</strong></p>
-    <p>Hosting: <strong>WiseHosting</strong></p>
-    <p>Server Address: <strong>eclipse.shulker.com</strong></p>
-    <p>Game Version: <strong>26.4.1</strong></p>
 
-    <button class="main-button" onclick="copyServerIP()">
+    <h3>🐉 Join the Kingdom</h3>
+
+    <p>
+      Server Name:
+      <strong>EclipseSMP</strong>
+    </p>
+
+    <p>
+      Hosting:
+      <strong>WiseHosting</strong>
+    </p>
+
+    <p>
+      Server Address:
+      <strong>eclipse.shulker.com</strong>
+    </p>
+
+    <p>
+      Game Version:
+      <strong>26.4.1</strong>
+    </p>
+
+    <button class="main-button"
+      onclick="copyServerIP()">
+
       📋 Copy Server IP
+
     </button>
 
     <p id="copy-message" aria-live="polite"></p>
+
   </div>
+
 </section>
 
+<!-- CHRISTMAS ADVENT CALENDAR -->
+
 <section id="advent">
+
   <h2>🎄 Christmas Advent Calendar</h2>
-  <p class="section-sub">Discover a little Christmas surprise each day!</p>
+
+  <p class="section-sub">
+    Discover a little Christmas surprise each day!
+  </p>
 
   <div class="advent-grid" id="advent-grid"></div>
 
   <div id="calendar-message">
     Select an unlocked day to reveal its surprise!
   </div>
+
 </section>
 
+<!-- FAQ -->
+
 <section id="faq">
+
   <h2>❓ Frequently Asked Questions</h2>
 
   <details>
     <summary>What is EclipseSMP?</summary>
-    <p>A Minecraft survival community focused on building, exploring and friendship.</p>
+    <p>
+      A Minecraft survival community focused on
+      building, exploring and friendship.
+    </p>
   </details>
 
   <details>
     <summary>How do I join?</summary>
-    <p>Use the server address eclipse.shulker.com and version 26.4.1.</p>
+    <p>
+      Use the server address eclipse.shulker.com
+      and version 26.4.1.
+    </p>
   </details>
 
   <details>
     <summary>How do ranks work?</summary>
-    <p>Our rank progression uses XP milestones, from Bronze all the way to Eclipse.</p>
+    <p>
+      Our rank progression uses XP milestones,
+      from Bronze all the way to Eclipse.
+    </p>
   </details>
 
   <details>
     <summary>Can I have my base featured?</summary>
-    <p>Player bases can be featured in our gallery as the website grows.</p>
+    <p>
+      Player bases can be featured in our gallery
+      as the website grows.
+    </p>
   </details>
+
 </section>
 
-<div class="lightbox" id="gallery-lightbox"
-  role="dialog" aria-modal="true"
+<!-- IMAGE LIGHTBOX -->
+
+<div class="lightbox"
+  id="gallery-lightbox"
+  role="dialog"
+  aria-modal="true"
   aria-label="Enlarged base screenshot"
   onclick="closeGalleryImage()">
 
-  <button class="lightbox-close" type="button"
-    onclick="closeGalleryImage()">✕ Close</button>
+  <button class="lightbox-close"
+    type="button"
+    onclick="closeGalleryImage()">
+
+    ✕ Close
+
+  </button>
 
   <div class="lightbox-content"
     onclick="event.stopPropagation()">
 
-    <img id="lightbox-image" src=""
+    <img
+      id="lightbox-image"
+      src=""
       alt="Enlarged Minecraft base screenshot">
 
     <p id="lightbox-caption"></p>
+
   </div>
+
 </div>
 
+<!-- FOOTER -->
+
 <footer>
+
   <strong>🐉 ECLIPSESMP</strong>
+
   <p>BUILD. EXPLORE. SURVIVE.</p>
+
   <p>A kingdom built on adventure and friendship.</p>
+
   <p>© 2026 EclipseSMP. All rights reserved.</p>
+
 </footer>
+
+<!-- JAVASCRIPT -->
 
 <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.2/bundles/skinview3d.bundle.js"></script>
 
@@ -786,92 +1113,158 @@ const messages = [
 ];
 
 const today = new Date();
-const unlocked = today.getMonth() === 11 ? today.getDate() : 0;
+
+const unlocked =
+  today.getMonth() === 11 ? today.getDate() : 0;
 
 messages.forEach((message,index) => {
+
   const day = index + 1;
+
   const button = document.createElement("button");
 
   button.className = "advent-day";
-  button.textContent = day > unlocked ? "🔒" : "🎁 " + day;
+
+  button.textContent =
+    day > unlocked ? "🔒" : "🎁 " + day;
+
   button.disabled = day > unlocked;
 
-  button.addEventListener("click", () => {
-    document.getElementById("calendar-message").textContent = message;
+  button.addEventListener("click",() => {
+
+    document.getElementById(
+      "calendar-message"
+    ).textContent = message;
+
   });
 
   grid.appendChild(button);
+
 });
 
 
 /* COPY SERVER IP */
 
 function copyServerIP() {
+
   const ip = "eclipse.shulker.com";
-  const message = document.getElementById("copy-message");
+
+  const message =
+    document.getElementById("copy-message");
 
   if (navigator.clipboard && window.isSecureContext) {
+
     navigator.clipboard.writeText(ip)
+
       .then(() => {
+
         message.textContent = "✅ Server IP copied!";
+
       })
+
       .catch(() => {
+
         message.textContent = "Server IP: " + ip;
+
       });
+
   } else {
+
     message.textContent = "Server IP: " + ip;
+
   }
+
 }
 
 
 /* CLICKABLE BASE GALLERY */
 
 function openGalleryImage(imagePath,caption) {
-  const lightbox = document.getElementById("gallery-lightbox");
 
-  document.getElementById("lightbox-image").src = imagePath;
-  document.getElementById("lightbox-caption").textContent = caption;
+  const lightbox =
+    document.getElementById("gallery-lightbox");
+
+  document.getElementById(
+    "lightbox-image"
+  ).src = imagePath;
+
+  document.getElementById(
+    "lightbox-caption"
+  ).textContent = caption;
 
   lightbox.classList.add("open");
+
 }
 
 function closeGalleryImage() {
-  document.getElementById("gallery-lightbox").classList.remove("open");
-  document.getElementById("lightbox-image").src = "";
+
+  document.getElementById(
+    "gallery-lightbox"
+  ).classList.remove("open");
+
+  document.getElementById(
+    "lightbox-image"
+  ).src = "";
+
 }
 
 document.addEventListener("keydown",(event) => {
+
   if (event.key === "Escape") {
+
     closeGalleryImage();
+
   }
+
 });
 
 
-/* LOAD YOUR ECLIPS2X SKIN */
+/* LOAD YOUR ACTUAL ECLIPS2X SKIN */
 
-const canvas = document.getElementById("skin_container");
+const canvas =
+  document.getElementById("skin_container");
 
 if (window.skinview3d) {
+
   const viewer = new skinview3d.SkinViewer({
+
     canvas:canvas,
+
     width:150,
+
     height:190
+
   });
 
   viewer.loadSkin("./eclips2x-skin.png")
+
     .then(() => {
-      viewer.animation = new skinview3d.WalkingAnimation();
+
+      viewer.animation =
+        new skinview3d.WalkingAnimation();
+
       viewer.animation.speed = 1.3;
+
       viewer.autoRotate = false;
+
       viewer.zoom = 0.8;
+
       viewer.globalLight.intensity = 2;
+
     })
+
     .catch(error => {
-      console.error("Could not load Eclips2x skin:",error);
+
+      console.error(
+        "Could not load Eclips2x skin:",
+        error
+      );
+
     });
+
 }
 
 </script>
 
 </body>
-</html>
+</html
