@@ -18,10 +18,7 @@
   --ice:#a8dcff;
 }
 
-* {
-  box-sizing:border-box;
-  scroll-behavior:smooth;
-}
+* {box-sizing:border-box;scroll-behavior:smooth}
 
 body {
   margin:0;
@@ -34,7 +31,7 @@ body {
   background-attachment:fixed;
 }
 
-/* TOP REFRESH BANNER */
+/* REFRESH BANNER */
 
 .refresh-banner {
   background:linear-gradient(90deg,#173e2b,#263d2b,#173e2b);
@@ -66,10 +63,6 @@ body {
   cursor:pointer;
 }
 
-.refresh-banner button:hover {
-  background:#fff0b2;
-}
-
 kbd {
   background:#111;
   color:white;
@@ -99,12 +92,8 @@ kbd {
 }
 
 @keyframes snowFall {
-  0% {
-    transform:translate3d(0,-30px,0) rotate(0deg);
-  }
-  100% {
-    transform:translate3d(var(--drift),110vh,0) rotate(360deg);
-  }
+  0% {transform:translate3d(0,-30px,0) rotate(0deg)}
+  100% {transform:translate3d(var(--drift),110vh,0) rotate(360deg)}
 }
 
 /* HEADER */
@@ -134,19 +123,16 @@ header {
 nav {
   display:flex;
   flex-wrap:wrap;
-  gap:18px;
+  gap:16px;
 }
 
 nav a {
   color:#eee;
   text-decoration:none;
   font-size:14px;
-  transition:.2s;
 }
 
-nav a:hover {
-  color:var(--gold);
-}
+nav a:hover {color:var(--gold)}
 
 /* HERO */
 
@@ -311,11 +297,9 @@ h2 {
   border-color:var(--gold);
 }
 
-.card h3 {
-  margin-top:0;
-}
+.card h3 {margin-top:0}
 
-/* PLAYER AVATARS */
+/* AVATARS */
 
 .avatar-frame {
   width:112px;
@@ -344,9 +328,7 @@ h2 {
   image-rendering:crisp-edges;
 }
 
-.player-icon {
-  font-size:35px;
-}
+.player-icon {font-size:35px}
 
 .player-role {
   color:var(--gold);
@@ -378,7 +360,7 @@ h2 {
   background:#192d41;
 }
 
-/* VIEW PROFILE BUTTON */
+/* PROFILE BUTTON */
 
 .profile-button {
   width:100%;
@@ -399,7 +381,7 @@ h2 {
   box-shadow:0 0 15px #d5ad5933;
 }
 
-/* INDIVIDUAL PROFILE MODAL */
+/* PROFILE WINDOW */
 
 .profile-modal {
   display:none;
@@ -414,9 +396,7 @@ h2 {
   justify-content:center;
 }
 
-.profile-modal.open {
-  display:flex;
-}
+.profile-modal.open {display:flex}
 
 .profile-dialog {
   position:relative;
@@ -428,7 +408,6 @@ h2 {
   border-radius:18px;
   border:2px solid #a58b52;
   background:linear-gradient(145deg,#1b3026,#151b20);
-  box-shadow:0 0 50px #000b;
 }
 
 .profile-close {
@@ -462,7 +441,6 @@ h2 {
 .profile-avatar {
   width:130px;
   height:130px;
-  margin:0 auto 16px;
 }
 
 .profile-avatar img,
@@ -554,9 +532,7 @@ h2 {
   margin-bottom:12px;
 }
 
-.activity-card h3 {
-  color:var(--gold);
-}
+.activity-card h3 {color:var(--gold)}
 
 .activity-card p {
   color:#ccc;
@@ -587,12 +563,9 @@ h2 {
   border:1px solid #7252a8;
   border-radius:16px;
   padding:28px;
-  box-shadow:0 0 20px #a46bff14;
 }
 
-.owner-spotlight {
-  border-color:#c59b4e;
-}
+.owner-spotlight {border-color:#c59b4e}
 
 .spotlight-title {
   color:var(--gold)!important;
@@ -624,10 +597,6 @@ h2 {
   min-height:72px;
 }
 
-.leaderboard-row:last-child {
-  border-bottom:0;
-}
-
 .leaderboard-position {
   font-size:20px;
   font-weight:bold;
@@ -657,18 +626,9 @@ h2 {
   white-space:nowrap;
 }
 
-.leaderboard-rank {
-  text-align:center;
-}
+.leaderboard-rank {text-align:center}
 
-.leaderboard-empty {
-  opacity:.48;
-}
-
-.leaderboard-empty .leaderboard-player {
-  color:#aaa;
-  font-weight:normal;
-}
+.leaderboard-empty {opacity:.48}
 
 .leaderboard-message {
   background:#211d2d;
@@ -786,9 +746,7 @@ h2 {
   justify-content:center;
 }
 
-.lightbox.open {
-  display:flex;
-}
+.lightbox.open {display:flex}
 
 .lightbox-content {
   max-width:min(100%,1000px);
@@ -805,9 +763,7 @@ h2 {
   border-radius:12px;
 }
 
-.lightbox p {
-  color:#eee;
-}
+.lightbox p {color:#eee}
 
 .lightbox-close {
   position:absolute;
@@ -822,6 +778,115 @@ h2 {
   cursor:pointer;
 }
 
+/* BASE SUBMISSIONS */
+
+.submission-card {
+  background:linear-gradient(145deg,#1c3028,#171c20);
+  border:1px solid #806c43;
+  border-radius:16px;
+  padding:25px;
+}
+
+.submission-card label {
+  display:block;
+  margin:17px 0 7px;
+  color:var(--gold);
+  font-weight:bold;
+  font-size:14px;
+}
+
+.submission-card input,
+.submission-card textarea {
+  width:100%;
+  padding:12px;
+  background:#0f1916;
+  color:white;
+  border:1px solid #526452;
+  border-radius:8px;
+  font:inherit;
+}
+
+.submission-card textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.submission-card input:focus,
+.submission-card textarea:focus {
+  outline:2px solid var(--gold);
+}
+
+.file-note {
+  color:#aaa;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.submission-check {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-top:17px;
+  color:#ddd;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.submission-check input {
+  width:auto;
+  margin-top:3px;
+}
+
+.submission-preview {
+  display:none;
+  margin-top:25px;
+  padding:20px;
+  border:1px solid #526452;
+  border-radius:12px;
+  background:#101c19;
+}
+
+.submission-preview.open {display:block}
+
+.submission-preview img {
+  width:100%;
+  max-height:320px;
+  object-fit:contain;
+  background:#080d0b;
+  border-radius:9px;
+  margin-top:12px;
+}
+
+.submission-status {
+  color:var(--gold);
+  line-height:1.6;
+  font-size:14px;
+}
+
+.submission-disclaimer {
+  color:#bbb;
+  line-height:1.7;
+  font-size:13px;
+  background:#25221a;
+  border:1px solid #806c43;
+  border-radius:10px;
+  padding:16px;
+  margin-top:18px;
+}
+
+.copy-details-button {
+  background:#263d2b;
+  border:1px solid #a58b52;
+  color:#f2cf75;
+  padding:12px 16px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.copy-details-button:hover {background:#36543d}
+
 /* OTHER SECTIONS */
 
 .rule {
@@ -829,26 +894,18 @@ h2 {
   border-bottom:1px solid #393047;
 }
 
-.rule:last-child {
-  border:0;
-}
+.rule:last-child {border:0}
 
 .info-label {
   color:var(--gold);
   font-weight:bold;
 }
 
-.hall-card {
-  text-align:center;
-}
+.hall-card {text-align:center}
 
-.trophy {
-  font-size:48px;
-}
+.trophy {font-size:48px}
 
-.announcement {
-  border-left:4px solid var(--red);
-}
+.announcement {border-left:4px solid var(--red)}
 
 /* ADVENT */
 
@@ -867,7 +924,6 @@ h2 {
   font-size:20px;
   font-weight:bold;
   cursor:pointer;
-  transition:.2s;
 }
 
 .advent-day:hover {
@@ -920,9 +976,7 @@ footer {
   color:#aaa;
 }
 
-footer strong {
-  color:var(--gold);
-}
+footer strong {color:var(--gold)}
 
 .winter-footer {
   color:var(--ice);
@@ -938,7 +992,6 @@ footer strong {
 }
 
 @media(max-width:650px) {
-
   header {justify-content:center}
   nav {justify-content:center}
   .advent-grid {grid-template-columns:repeat(4,1fr)}
@@ -951,37 +1004,31 @@ footer strong {
     padding:13px 5px;
   }
 
-  .leaderboard-rank {
-    display:none;
-  }
+  .leaderboard-rank {display:none}
+  .leaderboard-xp {font-size:12px}
 
-  .leaderboard-xp {
-    font-size:12px;
-  }
-
-  .profile-dialog {
-    padding:24px 15px;
-  }
-
-  .refresh-banner {
-    gap:7px;
-  }
+  .profile-dialog {padding:24px 15px}
+  .refresh-banner {gap:7px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- TOP REFRESH MESSAGE -->
+<!-- REFRESH BANNER -->
 
 <div class="refresh-banner">
-  <p>❄️ Website updated? Click refresh or press <kbd>Ctrl</kbd> + <kbd>F5</kbd>.</p>
+  <p>
+    ❄️ Website updated? Click refresh or press
+    <kbd>Ctrl</kbd> + <kbd>F5</kbd>.
+  </p>
+
   <button onclick="window.location.reload()">
     ↻ REFRESH WEBSITE
   </button>
 </div>
 
-<!-- FALLING SNOW -->
+<!-- SNOW -->
 
 <div id="snowfall" aria-hidden="true"></div>
 
@@ -997,6 +1044,7 @@ footer strong {
     <a href="#leaderboard">Leaderboard</a>
     <a href="#ranks">Ranks</a>
     <a href="#gallery">Bases</a>
+    <a href="#submit-base">Submit Base</a>
     <a href="#staff">Staff</a>
     <a href="#hall">Hall of Fame</a>
     <a href="#rules">Rules</a>
@@ -1034,6 +1082,7 @@ footer strong {
     </a>
 
   </div>
+
 </div>
 
 <!-- ABOUT -->
@@ -1066,9 +1115,10 @@ footer strong {
     </p>
 
   </div>
+
 </section>
 
-<!-- PLAYER CARDS -->
+<!-- PLAYERS -->
 
 <section id="players">
 
@@ -1107,12 +1157,14 @@ footer strong {
     <div class="card">
 
       <div class="avatar-frame">
+
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
         <div class="player-icon" style="display:none">⚒️</div>
+
       </div>
 
       <h3>realjuicejames</h3>
@@ -1133,12 +1185,14 @@ footer strong {
     <div class="card">
 
       <div class="avatar-frame">
+
         <img
           src="https://mc-heads.net/avatar/NUGGY54321/120"
           alt="NUGGY54321 Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
         <div class="player-icon" style="display:none">⚒️</div>
+
       </div>
 
       <h3>NUGGY54321</h3>
@@ -1155,6 +1209,7 @@ footer strong {
     </div>
 
   </div>
+
 </section>
 
 <!-- XP GUIDE -->
@@ -1241,9 +1296,10 @@ footer strong {
     </p>
 
   </div>
+
 </section>
 
-<!-- OWNER AND DEVELOPER SPOTLIGHT -->
+<!-- SPOTLIGHT -->
 
 <section id="spotlight">
 
@@ -1312,9 +1368,10 @@ footer strong {
     </div>
 
   </div>
+
 </section>
 
-<!-- PLAYER LEADERBOARD -->
+<!-- LEADERBOARD -->
 
 <section id="leaderboard">
 
@@ -1345,6 +1402,7 @@ footer strong {
     <div id="waiting-players"></div>
 
   </div>
+
 </section>
 
 <!-- RANKS -->
@@ -1360,29 +1418,21 @@ footer strong {
   <div class="cards">
 
     <div class="card"><span class="rank-badge rank-bronze">🥉 BRONZE</span><p>0 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-silver">🥈 SILVER</span><p>100 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-gold">🥇 GOLD</span><p>250 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-platinum">💠 PLATINUM</span><p>450 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-diamond">💎 DIAMOND</span><p>700 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-emerald">💚 EMERALD</span><p>1,000 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-master">⭐ MASTER</span><p>1,500 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-champion">🏆 CHAMPION</span><p>2,200 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-legend">👑 LEGEND</span><p>3,000 XP</p></div>
-
     <div class="card"><span class="rank-badge rank-eclipse">🌑 ECLIPSE</span><p>4,500 XP</p></div>
 
   </div>
+
 </section>
 
-<!-- PLAYER BASES -->
+<!-- PLAYER BASE GALLERY -->
 
 <section id="gallery">
 
@@ -1433,6 +1483,139 @@ footer strong {
     </div>
 
   </div>
+
+</section>
+
+<!-- BASE SUBMISSION FORM -->
+
+<section id="submit-base">
+
+  <h2>📸 Submit Your Base</h2>
+
+  <p class="section-sub">
+    Show the kingdom what you've been building!
+  </p>
+
+  <div class="submission-card">
+
+    <h3>🏰 Share Your Minecraft Creation</h3>
+
+    <p style="color:#ccc;line-height:1.7">
+      Have an amazing Minecraft build? Prepare a submission
+      for the EclipseSMP gallery. Staff will review it
+      before it is featured on the website.
+    </p>
+
+    <form id="base-submission-form">
+
+      <label for="submit-username">
+        Minecraft Username
+      </label>
+
+      <input
+        type="text"
+        id="submit-username"
+        name="username"
+        maxlength="32"
+        required
+        placeholder="Your Minecraft username">
+
+      <label for="submit-title">
+        Name of Your Build
+      </label>
+
+      <input
+        type="text"
+        id="submit-title"
+        name="title"
+        maxlength="60"
+        required
+        placeholder="Example: My Medieval Castle">
+
+      <label for="submit-description">
+        Tell Us About Your Build
+      </label>
+
+      <textarea
+        id="submit-description"
+        name="description"
+        maxlength="500"
+        required
+        placeholder="Describe your build and what makes it special..."></textarea>
+
+      <label for="base-image">
+        Upload Your Screenshot
+      </label>
+
+      <input
+        type="file"
+        id="base-image"
+        accept="image/png,image/jpeg,image/webp"
+        required>
+
+      <p class="file-note">
+        Accepted formats: PNG, JPG and WebP.
+        Maximum file size: 8 MB.
+      </p>
+
+      <label class="submission-check">
+        <input
+          type="checkbox"
+          id="submission-permission"
+          required>
+
+        <span>
+          I built this creation or have permission to share
+          this screenshot with EclipseSMP.
+        </span>
+      </label>
+
+      <button class="main-button" type="submit">
+        📸 PREPARE MY SUBMISSION
+      </button>
+
+    </form>
+
+    <div id="submission-preview" class="submission-preview">
+
+      <h3>✅ Your Submission Preview</h3>
+
+      <p class="submission-status" id="submission-status"></p>
+
+      <img id="submission-image-preview"
+        alt="Your Minecraft base submission preview">
+
+      <p id="submission-details"
+        style="white-space:pre-wrap;color:#ddd;line-height:1.7"></p>
+
+      <button
+        type="button"
+        class="copy-details-button"
+        onclick="copySubmissionDetails()">
+        📋 COPY SUBMISSION DETAILS
+      </button>
+
+    </div>
+
+    <div class="submission-disclaimer">
+      <strong>Important: How submissions work</strong>
+      <p>
+        This form prepares a preview on your device.
+        It does not send or permanently upload the image.
+      </p>
+      <p>
+        After preparing your submission, send the screenshot
+        and copied details to EclipseSMP staff through
+        your agreed server contact method.
+      </p>
+      <p>
+        Staff must approve a build before it gets added
+        to the public gallery.
+      </p>
+    </div>
+
+  </div>
+
 </section>
 
 <!-- STAFF DIRECTORY -->
@@ -1472,12 +1655,14 @@ footer strong {
     <div class="card">
 
       <div class="avatar-frame">
+
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
         <div class="player-icon" style="display:none">⚒️</div>
+
       </div>
 
       <h3>realjuicejames</h3>
@@ -1494,6 +1679,7 @@ footer strong {
     </div>
 
   </div>
+
 </section>
 
 <!-- HALL OF FAME -->
@@ -1522,6 +1708,7 @@ footer strong {
     </div>
 
   </div>
+
 </section>
 
 <!-- ANNOUNCEMENTS -->
@@ -1542,9 +1729,10 @@ footer strong {
     <span class="info-label">Official Announcement</span>
 
   </div>
+
 </section>
 
-<!-- SERVER RULES -->
+<!-- RULES -->
 
 <section id="rules">
 
@@ -1562,6 +1750,7 @@ footer strong {
     <div class="rule">🌍 Have fun and respect the world.</div>
 
   </div>
+
 </section>
 
 <!-- SERVER INFORMATION -->
@@ -1575,11 +1764,8 @@ footer strong {
     <h3>🐉 Join the Kingdom</h3>
 
     <p>Server Name: <strong>EclipseSMP</strong></p>
-
     <p>Hosting: <strong>WiseHosting</strong></p>
-
     <p>Server Address: <strong>eclipse.shulker.com</strong></p>
-
     <p>Game Version: <strong>26.4.1</strong></p>
 
     <button class="main-button" onclick="copyServerIP()">
@@ -1589,9 +1775,10 @@ footer strong {
     <p id="copy-message" aria-live="polite"></p>
 
   </div>
+
 </section>
 
-<!-- CHRISTMAS CALENDAR -->
+<!-- ADVENT CALENDAR -->
 
 <section id="advent">
 
@@ -1606,6 +1793,7 @@ footer strong {
   <div id="calendar-message">
     Select an unlocked day to reveal its surprise!
   </div>
+
 </section>
 
 <!-- FAQ -->
@@ -1617,8 +1805,8 @@ footer strong {
   <details>
     <summary>What is EclipseSMP?</summary>
     <p>
-      A Minecraft survival community focused on
-      building, exploring and friendship.
+      A Minecraft survival community focused on building,
+      exploring and friendship.
     </p>
   </details>
 
@@ -1640,23 +1828,7 @@ footer strong {
   </details>
 
   <details>
-    <summary>How do ranks work?</summary>
-    <p>
-      Our rank progression uses XP milestones,
-      from Bronze all the way to Eclipse.
-    </p>
-  </details>
-
-  <details>
-    <summary>How does the leaderboard work?</summary>
-    <p>
-      Players are sorted by their recorded XP.
-      The top three receive gold, silver and bronze medals.
-    </p>
-  </details>
-
-  <details>
-    <summary>What are player profiles?</summary>
+    <summary>How do player profiles work?</summary>
     <p>
       Click View Player Profile on a player card
       to see their avatar, role, XP, rank and achievements.
@@ -1664,16 +1836,24 @@ footer strong {
   </details>
 
   <details>
+    <summary>How do I submit a base?</summary>
+    <p>
+      Fill out the base submission form, select a screenshot
+      and prepare your submission. Send it to staff for review.
+    </p>
+  </details>
+
+  <details>
     <summary>Can I have my base featured?</summary>
     <p>
-      Player bases can be featured in our gallery
-      as the website grows.
+      Yes. Staff can review your screenshot and add
+      approved builds to the public gallery.
     </p>
   </details>
 
 </section>
 
-<!-- INDIVIDUAL PLAYER PROFILE WINDOW -->
+<!-- PROFILE MODAL -->
 
 <div class="profile-modal"
   id="profile-modal"
@@ -1768,6 +1948,7 @@ footer strong {
     </button>
 
   </div>
+
 </div>
 
 <!-- GALLERY LIGHTBOX -->
@@ -1855,7 +2036,6 @@ const players = [
 /* RANK SYSTEM */
 
 const rankLevels = [
-
   {name:"Bronze",xp:0,className:"rank-bronze"},
   {name:"Silver",xp:100,className:"rank-silver"},
   {name:"Gold",xp:250,className:"rank-gold"},
@@ -1866,7 +2046,6 @@ const rankLevels = [
   {name:"Champion",xp:2200,className:"rank-champion"},
   {name:"Legend",xp:3000,className:"rank-legend"},
   {name:"Eclipse",xp:4500,className:"rank-eclipse"}
-
 ];
 
 function getRankInfo(xp) {
@@ -1891,7 +2070,7 @@ function getRankInfo(xp) {
 
   if (next) {
     progress =
-      ((xp - current.xp) / (next.xp - current.xp)) * 100;
+      ((xp-current.xp)/(next.xp-current.xp))*100;
   }
 
   return {
@@ -1903,7 +2082,7 @@ function getRankInfo(xp) {
 }
 
 
-/* CREATE THE CORRECT PLAYER AVATAR */
+/* ECLIPSE2X CUSTOM AVATAR */
 
 const avatarSkin = new Image();
 
@@ -1914,7 +2093,6 @@ function drawSkinAvatar(canvas) {
   }
 
   const scale = avatarSkin.naturalWidth / 64;
-
   const ctx = canvas.getContext("2d");
 
   ctx.imageSmoothingEnabled = false;
@@ -1922,15 +2100,15 @@ function drawSkinAvatar(canvas) {
 
   ctx.drawImage(
     avatarSkin,
-    8 * scale,8 * scale,
-    8 * scale,8 * scale,
+    8*scale,8*scale,
+    8*scale,8*scale,
     0,0,8,8
   );
 
   ctx.drawImage(
     avatarSkin,
-    40 * scale,8 * scale,
-    8 * scale,8 * scale,
+    40*scale,8*scale,
+    8*scale,8*scale,
     0,0,8,8
   );
 
@@ -1959,14 +2137,10 @@ function openPlayerProfile(playerName) {
     p => p.name === playerName
   );
 
-  if (!player) {
-    return;
-  }
+  if (!player) return;
 
   const modal = document.getElementById("profile-modal");
-
-  const avatar =
-    document.getElementById("profile-avatar");
+  const avatar = document.getElementById("profile-avatar");
 
   avatar.innerHTML = "";
 
@@ -1980,7 +2154,9 @@ function openPlayerProfile(playerName) {
 
     avatar.appendChild(canvas);
 
-    drawSkinAvatar(canvas);
+    if (avatarSkin.complete && avatarSkin.naturalWidth) {
+      drawSkinAvatar(canvas);
+    }
 
   } else {
 
@@ -2018,10 +2194,7 @@ function openPlayerProfile(playerName) {
   document.getElementById("profile-role-stat").textContent =
     player.role;
 
-  const roleLabel =
-    document.getElementById("profile-role");
-
-  roleLabel.textContent =
+  document.getElementById("profile-role").textContent =
     player.role === "Owner"
       ? "👑 OWNER"
       : player.role === "Developer"
@@ -2056,7 +2229,7 @@ function openPlayerProfile(playerName) {
 
     document.getElementById("profile-progress-text").textContent =
       rank.next
-        ? (rank.next.xp - player.xp).toLocaleString() +
+        ? (rank.next.xp-player.xp).toLocaleString() +
           " XP needed for " + rank.next.name
         : "Highest rank reached!";
 
@@ -2084,7 +2257,6 @@ function closePlayerProfile() {
   const modal = document.getElementById("profile-modal");
 
   modal.classList.remove("open");
-
   modal.setAttribute("aria-hidden","true");
 
   document.body.style.overflow = "";
@@ -2096,14 +2268,9 @@ function closePlayerProfile() {
 
 function renderLeaderboard() {
 
-  const list =
-    document.getElementById("leaderboard-list");
-
-  const waiting =
-    document.getElementById("waiting-players");
-
-  const message =
-    document.getElementById("leaderboard-message");
+  const list = document.getElementById("leaderboard-list");
+  const waiting = document.getElementById("waiting-players");
+  const message = document.getElementById("leaderboard-message");
 
   const rankedPlayers = players
 
@@ -2112,8 +2279,7 @@ function renderLeaderboard() {
     )
 
     .sort((a,b) =>
-      b.xp - a.xp ||
-      a.name.localeCompare(b.name)
+      b.xp-a.xp || a.name.localeCompare(b.name)
     );
 
   const waitingPlayers = players.filter(player =>
@@ -2132,7 +2298,6 @@ function renderLeaderboard() {
   for (let i = 0; i < 10; i++) {
 
     const player = rankedPlayers[i];
-
     const row = document.createElement("div");
 
     row.className = "leaderboard-row";
@@ -2198,9 +2363,7 @@ function renderLeaderboard() {
       <div class="leaderboard-player">
         ${player.name}
 
-        <span class="leaderboard-role">
-          ${roleText}
-        </span>
+        <span class="leaderboard-role">${roleText}</span>
 
         <div class="xp-bar">
           <div class="xp-bar-fill"
@@ -2208,9 +2371,7 @@ function renderLeaderboard() {
           </div>
         </div>
 
-        <div class="xp-progress-label">
-          ${progressText}
-        </div>
+        <div class="xp-progress-label">${progressText}</div>
       </div>
 
       <div class="leaderboard-xp">
@@ -2243,9 +2404,7 @@ function renderLeaderboard() {
       const row = document.createElement("div");
 
       row.className = "waiting-player";
-
-      row.textContent =
-        player.name + " — XP not entered";
+      row.textContent = player.name + " — XP not entered";
 
       waiting.appendChild(row);
 
@@ -2256,42 +2415,23 @@ function renderLeaderboard() {
 }
 
 
-/* CHRISTMAS SNOWFALL */
+/* SNOWFALL */
 
-const snowContainer =
-  document.getElementById("snowfall");
+const snowContainer = document.getElementById("snowfall");
 
 for (let i = 0; i < 42; i++) {
 
   const flake = document.createElement("span");
 
   flake.className = "snowflake";
-
   flake.textContent = i % 5 === 0 ? "❄" : "•";
 
-  flake.style.setProperty(
-    "--x",Math.random() * 100 + "vw"
-  );
-
-  flake.style.setProperty(
-    "--size",(8 + Math.random() * 13) + "px"
-  );
-
-  flake.style.setProperty(
-    "--duration",(9 + Math.random() * 16) + "s"
-  );
-
-  flake.style.setProperty(
-    "--delay",(-Math.random() * 20) + "s"
-  );
-
-  flake.style.setProperty(
-    "--opacity",(.2 + Math.random() * .65)
-  );
-
-  flake.style.setProperty(
-    "--drift",(-45 + Math.random() * 90) + "px"
-  );
+  flake.style.setProperty("--x",Math.random()*100+"vw");
+  flake.style.setProperty("--size",(8+Math.random()*13)+"px");
+  flake.style.setProperty("--duration",(9+Math.random()*16)+"s");
+  flake.style.setProperty("--delay",(-Math.random()*20)+"s");
+  flake.style.setProperty("--opacity",(.2+Math.random()*.65));
+  flake.style.setProperty("--drift",(-45+Math.random()*90)+"px");
 
   snowContainer.appendChild(flake);
 
@@ -2337,22 +2477,14 @@ const unlocked =
 messages.forEach((message,index) => {
 
   const day = index + 1;
-
   const button = document.createElement("button");
 
   button.className = "advent-day";
-
-  button.textContent =
-    day > unlocked ? "🔒" : "🎁 " + day;
-
+  button.textContent = day > unlocked ? "🔒" : "🎁 " + day;
   button.disabled = day > unlocked;
 
   button.addEventListener("click",() => {
-
-    document.getElementById(
-      "calendar-message"
-    ).textContent = message;
-
+    document.getElementById("calendar-message").textContent = message;
   });
 
   grid.appendChild(button);
@@ -2365,9 +2497,7 @@ messages.forEach((message,index) => {
 function copyServerIP() {
 
   const ip = "eclipse.shulker.com";
-
-  const message =
-    document.getElementById("copy-message");
+  const message = document.getElementById("copy-message");
 
   if (navigator.clipboard && window.isSecureContext) {
 
@@ -2390,20 +2520,123 @@ function copyServerIP() {
 }
 
 
-/* CLICKABLE BASE GALLERY */
+/* BASE SUBMISSION PREVIEW */
+
+let submissionImageURL = null;
+let submissionDetailsText = "";
+
+document.getElementById("base-submission-form")
+  .addEventListener("submit",function(event) {
+
+    event.preventDefault();
+
+    const username =
+      document.getElementById("submit-username").value.trim();
+
+    const title =
+      document.getElementById("submit-title").value.trim();
+
+    const description =
+      document.getElementById("submit-description").value.trim();
+
+    const file =
+      document.getElementById("base-image").files[0];
+
+    const permission =
+      document.getElementById("submission-permission").checked;
+
+    const status =
+      document.getElementById("submission-status");
+
+    const preview =
+      document.getElementById("submission-preview");
+
+    if (!username || !title || !description || !file || !permission) {
+      status.textContent = "Please complete every field and choose your screenshot.";
+      preview.classList.add("open");
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      status.textContent = "Please choose an image file.";
+      preview.classList.add("open");
+      return;
+    }
+
+    if (file.size > 8 * 1024 * 1024) {
+      status.textContent = "Your image is too large. Please choose an image under 8 MB.";
+      preview.classList.add("open");
+      return;
+    }
+
+    if (submissionImageURL) {
+      URL.revokeObjectURL(submissionImageURL);
+    }
+
+    submissionImageURL = URL.createObjectURL(file);
+
+    document.getElementById("submission-image-preview").src =
+      submissionImageURL;
+
+    submissionDetailsText =
+      "ECLIPSESMP BASE SUBMISSION\n\n" +
+      "Minecraft Username: " + username + "\n" +
+      "Build Name: " + title + "\n" +
+      "Description: " + description + "\n" +
+      "Screenshot Filename: " + file.name + "\n\n" +
+      "Please review this base for the EclipseSMP gallery.";
+
+    document.getElementById("submission-details").textContent =
+      submissionDetailsText;
+
+    status.textContent =
+      "Your submission preview is ready! Remember to send the original screenshot and copied details to staff.";
+
+    preview.classList.add("open");
+
+    preview.scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+
+  });
+
+
+/* COPY SUBMISSION DETAILS */
+
+async function copySubmissionDetails() {
+
+  if (!submissionDetailsText) {
+    return;
+  }
+
+  try {
+
+    await navigator.clipboard.writeText(submissionDetailsText);
+
+    document.getElementById("submission-status").textContent =
+      "✅ Submission details copied! Attach your screenshot when sending them to staff.";
+
+  } catch (error) {
+
+    document.getElementById("submission-status").textContent =
+      "Please select and copy the submission details manually.";
+
+  }
+
+}
+
+
+/* BASE GALLERY LIGHTBOX */
 
 function openGalleryImage(imagePath,caption) {
 
   const lightbox =
     document.getElementById("gallery-lightbox");
 
-  document.getElementById(
-    "lightbox-image"
-  ).src = imagePath;
+  document.getElementById("lightbox-image").src = imagePath;
 
-  document.getElementById(
-    "lightbox-caption"
-  ).textContent = caption;
+  document.getElementById("lightbox-caption").textContent = caption;
 
   lightbox.classList.add("open");
 
@@ -2411,27 +2644,11 @@ function openGalleryImage(imagePath,caption) {
 
 function closeGalleryImage() {
 
-  document.getElementById(
-    "gallery-lightbox"
-  ).classList.remove("open");
+  document.getElementById("gallery-lightbox").classList.remove("open");
 
-  document.getElementById(
-    "lightbox-image"
-  ).src = "";
+  document.getElementById("lightbox-image").src = "";
 
 }
-
-
-/* ESCAPE KEY */
-
-document.addEventListener("keydown",(event) => {
-
-  if (event.key === "Escape") {
-    closeGalleryImage();
-    closePlayerProfile();
-  }
-
-});
 
 
 /* LOAD WALKING CHARACTER */
@@ -2466,6 +2683,18 @@ if (window.skinview3d) {
     });
 
 }
+
+
+/* KEYBOARD CLOSE */
+
+document.addEventListener("keydown",function(event) {
+
+  if (event.key === "Escape") {
+    closePlayerProfile();
+    closeGalleryImage();
+  }
+
+});
 
 
 /* START LEADERBOARD */
