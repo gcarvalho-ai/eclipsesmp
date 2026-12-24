@@ -18,7 +18,10 @@
   --ice:#a8dcff;
 }
 
-* {box-sizing:border-box;scroll-behavior:smooth}
+* {
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
 
 body {
   margin:0;
@@ -31,7 +34,7 @@ body {
   background-attachment:fixed;
 }
 
-/* REFRESH BANNER */
+/* TOP REFRESH BANNER */
 
 .refresh-banner {
   background:linear-gradient(90deg,#173e2b,#263d2b,#173e2b);
@@ -70,7 +73,7 @@ kbd {
   border-radius:4px;
 }
 
-/* SNOW */
+/* CHRISTMAS SNOW */
 
 #snowfall {
   position:fixed;
@@ -123,7 +126,7 @@ header {
 nav {
   display:flex;
   flex-wrap:wrap;
-  gap:16px;
+  gap:15px;
 }
 
 nav a {
@@ -132,7 +135,9 @@ nav a {
   font-size:14px;
 }
 
-nav a:hover {color:var(--gold)}
+nav a:hover {
+  color:var(--gold);
+}
 
 /* HERO */
 
@@ -360,7 +365,7 @@ h2 {
   background:#192d41;
 }
 
-/* PROFILE BUTTON */
+/* PLAYER PROFILE BUTTONS */
 
 .profile-button {
   width:100%;
@@ -703,7 +708,251 @@ h2 {
 .rank-legend {color:#f0b6ff}
 .rank-eclipse {color:#bd8cff;text-shadow:0 0 12px #a46bff}
 
-/* GALLERY */
+/* INTERACTIVE KINGDOM MAP */
+
+.map-note {
+  background:#25221a;
+  border:1px solid #806c43;
+  color:#eadcb7;
+  padding:15px;
+  border-radius:10px;
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+.map-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);
+  gap:18px;
+  align-items:start;
+}
+
+.map-stage {
+  position:relative;
+  width:100%;
+  aspect-ratio:1000 / 620;
+  min-height:300px;
+  overflow:hidden;
+  border:2px solid #a58b52;
+  border-radius:17px;
+  background:
+    radial-gradient(ellipse at 15% 20%,#244932 0 12%,transparent 13%),
+    radial-gradient(ellipse at 83% 75%,#284c31 0 16%,transparent 17%),
+    radial-gradient(ellipse at 60% 15%,#293d2d 0 12%,transparent 13%),
+    linear-gradient(135deg,#183b35,#11251f 65%,#18352a);
+  box-shadow:0 0 25px #0008;
+}
+
+.map-art {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+}
+
+.map-land {
+  fill:#456743;
+  stroke:#a9a064;
+  stroke-width:9;
+  stroke-linejoin:round;
+}
+
+.map-land-light {
+  fill:#698151;
+  stroke:#b2a96e;
+  stroke-width:4;
+}
+
+.map-water {
+  fill:none;
+  stroke:#6da9b0;
+  stroke-width:28;
+  opacity:.9;
+  stroke-linecap:round;
+}
+
+.map-water-edge {
+  fill:none;
+  stroke:#b3d4c7;
+  stroke-width:3;
+  opacity:.65;
+}
+
+.map-road {
+  fill:none;
+  stroke:#d0b887;
+  stroke-width:13;
+  stroke-dasharray:8 9;
+  stroke-linecap:round;
+  opacity:.9;
+}
+
+.map-forest {
+  fill:#244a34;
+  stroke:#173324;
+  stroke-width:3;
+}
+
+.map-mountain {
+  fill:#92917c;
+  stroke:#e4dec1;
+  stroke-width:3;
+}
+
+.map-label {
+  fill:#fff0be;
+  font-size:25px;
+  font-weight:bold;
+  text-anchor:middle;
+  paint-order:stroke;
+  stroke:#1b3026;
+  stroke-width:6px;
+  stroke-linejoin:round;
+}
+
+.map-pins {
+  position:absolute;
+  inset:0;
+}
+
+.map-marker {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  min-width:42px;
+  min-height:42px;
+  padding:5px;
+  border:2px solid #f2cf75;
+  border-radius:50%;
+  background:#13271edc;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 0 13px #0009,0 0 10px #e8bd6544;
+  transition:.2s;
+  z-index:2;
+}
+
+.map-marker:hover,
+.map-marker.active {
+  transform:translate(-50%,-50%) scale(1.18);
+  background:#89612c;
+  box-shadow:0 0 22px #f2cf75aa;
+  z-index:5;
+}
+
+.map-marker-label {
+  position:absolute;
+  top:calc(100% + 5px);
+  left:50%;
+  transform:translateX(-50%);
+  padding:4px 7px;
+  background:#101914e8;
+  border-radius:5px;
+  color:#fff2c8;
+  font-size:10px;
+  white-space:nowrap;
+  pointer-events:none;
+}
+
+.map-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:13px 0;
+  color:#ccc;
+  font-size:12px;
+}
+
+.map-legend span {
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+
+.map-detail {
+  background:linear-gradient(145deg,#1b3026,#171c20);
+  border:1px solid #806c43;
+  border-radius:14px;
+  padding:22px;
+  min-height:260px;
+}
+
+.map-detail h3 {
+  color:var(--gold);
+  margin-top:0;
+}
+
+.map-detail p {
+  color:#ccc;
+  line-height:1.65;
+}
+
+.map-detail-image {
+  display:none;
+  width:100%;
+  max-height:175px;
+  object-fit:cover;
+  border:1px solid #806c43;
+  border-radius:9px;
+  margin-top:12px;
+}
+
+.map-detail-image.visible {display:block}
+
+.map-meta {
+  color:#f2cf75;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.map-territory-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin-top:25px;
+}
+
+.territory-card {
+  background:linear-gradient(145deg,#1b3026,#171c20);
+  border:1px solid #405345;
+  border-radius:12px;
+  padding:19px;
+}
+
+.territory-card h3 {
+  color:var(--gold);
+  margin-top:0;
+}
+
+.territory-card p {
+  color:#ccc;
+  line-height:1.6;
+  font-size:14px;
+}
+
+.territory-status {
+  display:inline-block;
+  padding:6px 9px;
+  border-radius:6px;
+  background:#333020;
+  color:#f2d58b;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.territory-card button {
+  width:100%;
+  padding:10px;
+  border-radius:7px;
+  cursor:pointer;
+  background:#263d2b;
+  border:1px solid #a58b52;
+  color:#f2cf75;
+  font-weight:bold;
+  margin-top:12px;
+}
+
+/* BASE GALLERY */
 
 .gallery-image-link {
   display:block;
@@ -811,17 +1060,6 @@ h2 {
   resize:vertical;
 }
 
-.submission-card input:focus,
-.submission-card textarea:focus {
-  outline:2px solid var(--gold);
-}
-
-.file-note {
-  color:#aaa;
-  font-size:12px;
-  line-height:1.6;
-}
-
 .submission-check {
   display:flex;
   align-items:flex-start;
@@ -835,6 +1073,12 @@ h2 {
 .submission-check input {
   width:auto;
   margin-top:3px;
+}
+
+.file-note {
+  color:#aaa;
+  font-size:12px;
+  line-height:1.6;
 }
 
 .submission-preview {
@@ -885,8 +1129,6 @@ h2 {
   margin-top:12px;
 }
 
-.copy-details-button:hover {background:#36543d}
-
 /* OTHER SECTIONS */
 
 .rule {
@@ -907,7 +1149,7 @@ h2 {
 
 .announcement {border-left:4px solid var(--red)}
 
-/* ADVENT */
+/* ADVENT CALENDAR */
 
 .advent-grid {
   display:grid;
@@ -984,19 +1226,29 @@ footer strong {color:var(--gold)}
   font-size:12px;
 }
 
-/* MOBILE */
+/* ANIMATION */
 
 @keyframes drift {
   from {background-position:0 0}
   to {background-position:300px 300px}
 }
 
-@media(max-width:650px) {
+/* MOBILE */
+
+@media(max-width:700px) {
   header {justify-content:center}
   nav {justify-content:center}
   .advent-grid {grid-template-columns:repeat(4,1fr)}
   .hero {min-height:450px;padding:90px 15px}
   #skin_container {width:110px;height:145px}
+
+  .map-layout {
+    grid-template-columns:1fr;
+  }
+
+  .map-stage {
+    min-height:260px;
+  }
 
   .leaderboard-row {
     grid-template-columns:38px minmax(90px,1fr) 85px;
@@ -1006,7 +1258,6 @@ footer strong {color:var(--gold)}
 
   .leaderboard-rank {display:none}
   .leaderboard-xp {font-size:12px}
-
   .profile-dialog {padding:24px 15px}
   .refresh-banner {gap:7px}
 }
@@ -1022,7 +1273,6 @@ footer strong {color:var(--gold)}
     ❄️ Website updated? Click refresh or press
     <kbd>Ctrl</kbd> + <kbd>F5</kbd>.
   </p>
-
   <button onclick="window.location.reload()">
     ↻ REFRESH WEBSITE
   </button>
@@ -1040,6 +1290,8 @@ footer strong {color:var(--gold)}
   <nav>
     <a href="#about">About</a>
     <a href="#players">Players</a>
+    <a href="#kingdom-map">Kingdom Map</a>
+    <a href="#territories">Territories</a>
     <a href="#xp-guide">How XP Works</a>
     <a href="#leaderboard">Leaderboard</a>
     <a href="#ranks">Ranks</a>
@@ -1077,12 +1329,11 @@ footer strong {color:var(--gold)}
       Explore the Kingdom
     </a>
 
-    <a class="main-button secondary-button" href="#about">
-      Discover EclipseSMP
+    <a class="main-button secondary-button" href="#kingdom-map">
+      Explore the Kingdom Map
     </a>
 
   </div>
-
 </div>
 
 <!-- ABOUT -->
@@ -1115,7 +1366,6 @@ footer strong {color:var(--gold)}
     </p>
 
   </div>
-
 </section>
 
 <!-- PLAYERS -->
@@ -1157,14 +1407,12 @@ footer strong {color:var(--gold)}
     <div class="card">
 
       <div class="avatar-frame">
-
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
         <div class="player-icon" style="display:none">⚒️</div>
-
       </div>
 
       <h3>realjuicejames</h3>
@@ -1185,14 +1433,12 @@ footer strong {color:var(--gold)}
     <div class="card">
 
       <div class="avatar-frame">
-
         <img
           src="https://mc-heads.net/avatar/NUGGY54321/120"
           alt="NUGGY54321 Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
         <div class="player-icon" style="display:none">⚒️</div>
-
       </div>
 
       <h3>NUGGY54321</h3>
@@ -1209,6 +1455,197 @@ footer strong {color:var(--gold)}
     </div>
 
   </div>
+</section>
+
+<!-- INTERACTIVE KINGDOM MAP -->
+
+<section id="kingdom-map">
+
+  <h2>🗺️ Interactive Kingdom Map</h2>
+
+  <p class="section-sub">
+    Explore the landmarks and territories of EclipseSMP.
+    Select a marker to discover its details.
+  </p>
+
+  <div class="map-note">
+    <strong>📜 Map notice:</strong>
+    This is our first illustrated concept map, not an exact
+    map of your Minecraft world. The locations and marker
+    positions are examples that can be changed when you
+    provide your actual world layout or coordinates.
+  </div>
+
+  <div class="map-layout">
+
+    <div>
+
+      <div class="map-stage">
+
+        <svg class="map-art"
+          viewBox="0 0 1000 620"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true">
+
+          <!-- MAIN KINGDOM LAND -->
+
+          <path class="map-land"
+            d="M92 170
+               L170 95 300 82 385 120 500 78
+               630 110 735 91 875 160
+               926 280 894 410 806 510
+               680 548 560 518 435 556
+               302 522 190 470 94 370
+               58 265 Z"/>
+
+          <!-- EXTRA LAND -->
+
+          <path class="map-land-light"
+            d="M135 205 L250 145 330 170
+               304 260 215 297 130 268 Z"/>
+
+          <path class="map-land-light"
+            d="M665 165 L802 150 862 223
+               820 310 710 290 665 230 Z"/>
+
+          <path class="map-land-light"
+            d="M350 355 L465 310 580 360
+               610 465 498 510 383 460 Z"/>
+
+          <!-- RIVER -->
+
+          <path class="map-water"
+            d="M190 115 Q290 240 400 220
+               T625 280 Q715 325 790 475"/>
+
+          <path class="map-water-edge"
+            d="M190 115 Q290 240 400 220
+               T625 280 Q715 325 790 475"/>
+
+          <!-- ROADS -->
+
+          <path class="map-road"
+            d="M500 300 Q430 230 290 215
+               M500 300 Q650 215 775 235
+               M500 300 Q560 390 475 445
+               M500 300 Q350 380 245 405"/>
+
+          <!-- FOREST TREES -->
+
+          <g class="map-forest">
+            <path d="M155 345 l28 -55 28 55z"/>
+            <path d="M190 370 l30 -66 30 66z"/>
+            <path d="M235 350 l27 -58 27 58z"/>
+            <path d="M285 455 l30 -65 30 65z"/>
+            <path d="M320 472 l27 -58 27 58z"/>
+            <path d="M720 395 l30 -65 30 65z"/>
+            <path d="M760 425 l30 -68 30 68z"/>
+            <path d="M820 390 l29 -63 29 63z"/>
+            <path d="M825 300 l27 -58 27 58z"/>
+          </g>
+
+          <!-- MOUNTAINS -->
+
+          <g class="map-mountain">
+            <path d="M355 160 l50 -95 50 95z"/>
+            <path d="M390 175 l55 -110 55 110z"/>
+            <path d="M520 145 l40 -80 40 80z"/>
+            <path d="M570 160 l50 -96 50 96z"/>
+            <path d="M610 172 l42 -82 42 82z"/>
+          </g>
+
+          <!-- LANDMARK LABELS -->
+
+          <text class="map-label" x="500" y="335">
+            KINGDOM
+          </text>
+
+          <text class="map-label" x="500" y="365">
+            LANDS
+          </text>
+
+          <text class="map-label" x="215" y="315"
+            style="font-size:19px">
+            FOREST
+          </text>
+
+          <text class="map-label" x="755" y="320"
+            style="font-size:19px">
+            WOODS
+          </text>
+
+        </svg>
+
+        <div class="map-pins" id="map-pins"></div>
+
+      </div>
+
+      <div class="map-legend">
+        <span>🏰 Community landmark</span>
+        <span>👑 Player base</span>
+        <span>🌲 Exploration zone</span>
+      </div>
+
+    </div>
+
+    <!-- SELECTED LOCATION DETAILS -->
+
+    <div class="map-detail" id="map-detail">
+
+      <h3 id="map-detail-name">🏰 Kingdom Map</h3>
+
+      <p id="map-detail-description">
+        Welcome to the EclipseSMP kingdom.
+        Click any map marker to learn more about that location.
+      </p>
+
+      <div class="map-meta">
+
+        <div>
+          <strong>Type:</strong>
+          <span id="map-detail-type">Kingdom Map</span>
+        </div>
+
+        <div>
+          <strong>Owner:</strong>
+          <span id="map-detail-owner">EclipseSMP</span>
+        </div>
+
+        <div>
+          <strong>Status:</strong>
+          <span id="map-detail-status">Concept map</span>
+        </div>
+
+      </div>
+
+      <img id="map-detail-image"
+        class="map-detail-image"
+        alt="Selected kingdom location">
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PLAYER TERRITORIES -->
+
+<section id="territories">
+
+  <h2>🏰 Player Territories</h2>
+
+  <p class="section-sub">
+    Discover the proposed districts and player lands
+    throughout our kingdom.
+  </p>
+
+  <div class="map-note">
+    Territory names and ownership below are starting
+    examples. Their boundaries and actual claims have
+    not yet been verified against your Minecraft world.
+  </div>
+
+  <div class="map-territory-grid" id="territory-list"></div>
 
 </section>
 
@@ -1341,12 +1778,14 @@ footer strong {color:var(--gold)}
     <div class="spotlight-card">
 
       <div class="avatar-frame">
+
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
         <div class="player-icon" style="display:none">⚒️</div>
+
       </div>
 
       <p class="spotlight-title">⚒️ KINGDOM BUILDER</p>
@@ -1448,8 +1887,7 @@ footer strong {color:var(--gold)}
 
       <h3>Eclips2x's Base</h3>
 
-      <button
-        class="gallery-image-link"
+      <button class="gallery-image-link"
         type="button"
         onclick="openGalleryImage('base1.png','Eclips2x Base')">
 
@@ -1467,8 +1905,7 @@ footer strong {color:var(--gold)}
 
       <h3>Community Base</h3>
 
-      <button
-        class="gallery-image-link"
+      <button class="gallery-image-link"
         type="button"
         onclick="openGalleryImage('base2.png','Community Base')">
 
@@ -1501,9 +1938,8 @@ footer strong {color:var(--gold)}
     <h3>🏰 Share Your Minecraft Creation</h3>
 
     <p style="color:#ccc;line-height:1.7">
-      Have an amazing Minecraft build? Prepare a submission
-      for the EclipseSMP gallery. Staff will review it
-      before it is featured on the website.
+      Prepare a submission for the EclipseSMP gallery.
+      Staff will review it before it is featured.
     </p>
 
     <form id="base-submission-form">
@@ -1515,7 +1951,6 @@ footer strong {color:var(--gold)}
       <input
         type="text"
         id="submit-username"
-        name="username"
         maxlength="32"
         required
         placeholder="Your Minecraft username">
@@ -1527,7 +1962,6 @@ footer strong {color:var(--gold)}
       <input
         type="text"
         id="submit-title"
-        name="title"
         maxlength="60"
         required
         placeholder="Example: My Medieval Castle">
@@ -1538,10 +1972,9 @@ footer strong {color:var(--gold)}
 
       <textarea
         id="submit-description"
-        name="description"
         maxlength="500"
         required
-        placeholder="Describe your build and what makes it special..."></textarea>
+        placeholder="Describe your build..."></textarea>
 
       <label for="base-image">
         Upload Your Screenshot
@@ -1555,15 +1988,11 @@ footer strong {color:var(--gold)}
 
       <p class="file-note">
         Accepted formats: PNG, JPG and WebP.
-        Maximum file size: 8 MB.
+        Maximum size: 8 MB.
       </p>
 
       <label class="submission-check">
-        <input
-          type="checkbox"
-          id="submission-permission"
-          required>
-
+        <input type="checkbox" id="submission-permission" required>
         <span>
           I built this creation or have permission to share
           this screenshot with EclipseSMP.
@@ -1588,8 +2017,7 @@ footer strong {color:var(--gold)}
       <p id="submission-details"
         style="white-space:pre-wrap;color:#ddd;line-height:1.7"></p>
 
-      <button
-        type="button"
+      <button type="button"
         class="copy-details-button"
         onclick="copySubmissionDetails()">
         📋 COPY SUBMISSION DETAILS
@@ -1601,15 +2029,14 @@ footer strong {color:var(--gold)}
       <strong>Important: How submissions work</strong>
       <p>
         This form prepares a preview on your device.
-        It does not send or permanently upload the image.
+        It does not upload the image to the website.
       </p>
       <p>
-        After preparing your submission, send the screenshot
-        and copied details to EclipseSMP staff through
-        your agreed server contact method.
+        Send the original screenshot and copied details
+        to staff through your agreed contact method.
       </p>
       <p>
-        Staff must approve a build before it gets added
+        Staff must approve a build before adding it
         to the public gallery.
       </p>
     </div>
@@ -1618,7 +2045,7 @@ footer strong {color:var(--gold)}
 
 </section>
 
-<!-- STAFF DIRECTORY -->
+<!-- STAFF -->
 
 <section id="staff">
 
@@ -1655,14 +2082,12 @@ footer strong {color:var(--gold)}
     <div class="card">
 
       <div class="avatar-frame">
-
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
         <div class="player-icon" style="display:none">⚒️</div>
-
       </div>
 
       <h3>realjuicejames</h3>
@@ -1828,26 +2253,29 @@ footer strong {color:var(--gold)}
   </details>
 
   <details>
-    <summary>How do player profiles work?</summary>
+    <summary>What are player territories?</summary>
     <p>
-      Click View Player Profile on a player card
-      to see their avatar, role, XP, rank and achievements.
+      Territories are named areas of the kingdom
+      associated with a player, community or landmark.
+      The first map uses example positions until
+      the real locations are confirmed.
+    </p>
+  </details>
+
+  <details>
+    <summary>How does the interactive map work?</summary>
+    <p>
+      Click map markers to display information about
+      each location. The current map is a concept
+      illustration and not a live server map.
     </p>
   </details>
 
   <details>
     <summary>How do I submit a base?</summary>
     <p>
-      Fill out the base submission form, select a screenshot
-      and prepare your submission. Send it to staff for review.
-    </p>
-  </details>
-
-  <details>
-    <summary>Can I have my base featured?</summary>
-    <p>
-      Yes. Staff can review your screenshot and add
-      approved builds to the public gallery.
+      Complete the submission preview and send the
+      original screenshot and details to staff for review.
     </p>
   </details>
 
@@ -1868,8 +2296,7 @@ footer strong {color:var(--gold)}
 
     <button class="profile-close"
       type="button"
-      onclick="closePlayerProfile()"
-      aria-label="Close profile">
+      onclick="closePlayerProfile()">
       ✕
     </button>
 
@@ -1909,8 +2336,8 @@ footer strong {color:var(--gold)}
         </div>
 
         <div class="profile-stat">
-          <span>Achievements</span>
-          <strong id="profile-achievement-count">0</strong>
+          <span>Territory</span>
+          <strong id="profile-territory">Not recorded</strong>
         </div>
 
       </div>
@@ -1937,7 +2364,7 @@ footer strong {color:var(--gold)}
 
       <div id="profile-achievements"
         class="achievement-placeholder">
-        No achievements have been added to this profile yet.
+        No achievements have been added yet.
       </div>
 
     </div>
@@ -1976,6 +2403,7 @@ footer strong {color:var(--gold)}
     <p id="lightbox-caption"></p>
 
   </div>
+
 </div>
 
 <!-- FOOTER -->
@@ -2002,7 +2430,9 @@ footer strong {color:var(--gold)}
 
 <script>
 
-/* PLAYER DATA */
+/* =================================
+   PLAYER DATA
+   ================================= */
 
 const players = [
 
@@ -2011,7 +2441,8 @@ const players = [
     role:"Owner",
     bio:"Founder and owner of EclipseSMP. Leading the kingdom and its adventures.",
     xp:null,
-    achievements:[]
+    achievements:[],
+    territory:"Eclipse2x's Territory (proposed)"
   },
 
   {
@@ -2019,7 +2450,8 @@ const players = [
     role:"Developer",
     bio:"Developer of EclipseSMP, helping build and improve the kingdom.",
     xp:null,
-    achievements:[]
+    achievements:[],
+    territory:"Not assigned"
   },
 
   {
@@ -2027,15 +2459,19 @@ const players = [
     role:"Community Player",
     bio:"A member of the EclipseSMP community.",
     xp:null,
-    achievements:[]
+    achievements:[],
+    territory:"Not assigned"
   }
 
 ];
 
 
-/* RANK SYSTEM */
+/* =================================
+   RANK SYSTEM
+   ================================= */
 
 const rankLevels = [
+
   {name:"Bronze",xp:0,className:"rank-bronze"},
   {name:"Silver",xp:100,className:"rank-silver"},
   {name:"Gold",xp:250,className:"rank-gold"},
@@ -2046,6 +2482,7 @@ const rankLevels = [
   {name:"Champion",xp:2200,className:"rank-champion"},
   {name:"Legend",xp:3000,className:"rank-legend"},
   {name:"Eclipse",xp:4500,className:"rank-eclipse"}
+
 ];
 
 function getRankInfo(xp) {
@@ -2082,7 +2519,117 @@ function getRankInfo(xp) {
 }
 
 
-/* ECLIPSE2X CUSTOM AVATAR */
+/* =================================
+   TERRITORY AND MAP DATA
+
+   Positions are percentages on the
+   illustrated concept map.
+
+   Change x and y to move markers.
+   ================================= */
+
+const mapLocations = [
+
+  {
+    id:"spawn",
+    name:"Kingdom Spawn",
+    icon:"🏰",
+    x:50,
+    y:49,
+    type:"Community Landmark",
+    owner:"EclipseSMP",
+    status:"Proposed landmark",
+    description:
+      "The suggested central meeting place of the kingdom. " +
+      "This is an example location until the actual Minecraft spawn is confirmed."
+  },
+
+  {
+    id:"eclipse-base",
+    name:"Eclipse2x's Base",
+    icon:"👑",
+    x:29,
+    y:34,
+    type:"Player Base / Proposed Territory",
+    owner:"Eclipse2x",
+    status:"Example marker",
+    description:
+      "The map marker for Eclipse2x's base, linked to the existing base gallery. " +
+      "Its actual in-game coordinates and territory boundaries still need confirmation.",
+    image:"base1.png"
+  },
+
+  {
+    id:"community-base",
+    name:"Community Base",
+    icon:"🏘️",
+    x:73,
+    y:60,
+    type:"Community Base / Proposed District",
+    owner:"Community",
+    status:"Example marker",
+    description:
+      "A shared community area linked to the existing community base gallery. " +
+      "The real territory boundary has not yet been confirmed.",
+    image:"base2.png"
+  },
+
+  {
+    id:"north-woods",
+    name:"Northern Woods",
+    icon:"🌲",
+    x:66,
+    y:20,
+    type:"Exploration Area",
+    owner:"Unclaimed",
+    status:"Suggested area",
+    description:
+      "A proposed exploration area for future discoveries, adventures and community projects."
+  }
+
+];
+
+
+/* TERRITORY DIRECTORY DATA */
+
+const territories = [
+
+  {
+    name:"Eclipse2x's Territory",
+    owner:"Eclipse2x",
+    icon:"👑",
+    status:"Proposed territory",
+    description:
+      "The suggested owner territory, linked to Eclipse2x's existing base gallery image.",
+    locationId:"eclipse-base"
+  },
+
+  {
+    name:"Community District",
+    owner:"Community",
+    icon:"🏘️",
+    status:"Shared district proposal",
+    description:
+      "A suggested shared area for community builds and projects.",
+    locationId:"community-base"
+  },
+
+  {
+    name:"Kingdom Spawn",
+    owner:"EclipseSMP",
+    icon:"🏰",
+    status:"Community landmark proposal",
+    description:
+      "A suggested central meeting place for players.",
+    locationId:"spawn"
+  }
+
+];
+
+
+/* =================================
+   DRAW CUSTOM ECLIPSE2X AVATAR
+   ================================= */
 
 const avatarSkin = new Image();
 
@@ -2129,7 +2676,178 @@ avatarSkin.onerror = function() {
 avatarSkin.src = "./eclips2x-skin.png";
 
 
-/* PLAYER PROFILE SYSTEM */
+/* =================================
+   INTERACTIVE MAP
+   ================================= */
+
+const mapPins = document.getElementById("map-pins");
+
+function selectMapLocation(id) {
+
+  const location = mapLocations.find(
+    item => item.id === id
+  );
+
+  if (!location) return;
+
+  document.getElementById("map-detail-name").textContent =
+    location.icon + " " + location.name;
+
+  document.getElementById("map-detail-description").textContent =
+    location.description;
+
+  document.getElementById("map-detail-type").textContent =
+    location.type;
+
+  document.getElementById("map-detail-owner").textContent =
+    location.owner;
+
+  document.getElementById("map-detail-status").textContent =
+    location.status;
+
+  const image = document.getElementById("map-detail-image");
+
+  if (location.image) {
+
+    image.src = location.image;
+    image.alt = location.name;
+
+    image.classList.add("visible");
+
+  } else {
+
+    image.removeAttribute("src");
+    image.classList.remove("visible");
+
+  }
+
+  document.querySelectorAll(".map-marker").forEach(marker => {
+
+    const selected = marker.dataset.location === id;
+
+    marker.classList.toggle("active",selected);
+    marker.setAttribute("aria-pressed",String(selected));
+
+  });
+
+}
+
+function renderMap() {
+
+  mapPins.innerHTML = "";
+
+  mapLocations.forEach(location => {
+
+    const button = document.createElement("button");
+
+    button.className = "map-marker";
+    button.type = "button";
+
+    button.style.left = location.x + "%";
+    button.style.top = location.y + "%";
+
+    button.dataset.location = location.id;
+
+    button.textContent = location.icon;
+
+    button.setAttribute(
+      "aria-label","Show " + location.name
+    );
+
+    button.setAttribute("aria-pressed","false");
+
+    button.title = location.name;
+
+    const label = document.createElement("span");
+
+    label.className = "map-marker-label";
+    label.textContent = location.name;
+
+    button.appendChild(label);
+
+    button.addEventListener("click",() => {
+      selectMapLocation(location.id);
+    });
+
+    mapPins.appendChild(button);
+
+  });
+
+  if (mapLocations.length) {
+    selectMapLocation(mapLocations[0].id);
+  }
+
+}
+
+
+/* =================================
+   RENDER TERRITORIES
+   ================================= */
+
+function renderTerritories() {
+
+  const container =
+    document.getElementById("territory-list");
+
+  container.innerHTML = "";
+
+  territories.forEach(territory => {
+
+    const card = document.createElement("div");
+
+    card.className = "territory-card";
+
+    const heading = document.createElement("h3");
+
+    heading.textContent =
+      territory.icon + " " + territory.name;
+
+    const owner = document.createElement("p");
+
+    owner.textContent =
+      "Owner: " + territory.owner;
+
+    const description = document.createElement("p");
+
+    description.textContent =
+      territory.description;
+
+    const status = document.createElement("span");
+
+    status.className = "territory-status";
+
+    status.textContent = territory.status;
+
+    const button = document.createElement("button");
+
+    button.textContent = "VIEW ON KINGDOM MAP ↗";
+
+    button.addEventListener("click",() => {
+
+      selectMapLocation(territory.locationId);
+
+      document.getElementById("kingdom-map").scrollIntoView({
+        behavior:"smooth"
+      });
+
+    });
+
+    card.appendChild(heading);
+    card.appendChild(owner);
+    card.appendChild(description);
+    card.appendChild(status);
+    card.appendChild(button);
+
+    container.appendChild(card);
+
+  });
+
+}
+
+
+/* =================================
+   PLAYER PROFILE SYSTEM
+   ================================= */
 
 function openPlayerProfile(playerName) {
 
@@ -2154,9 +2872,7 @@ function openPlayerProfile(playerName) {
 
     avatar.appendChild(canvas);
 
-    if (avatarSkin.complete && avatarSkin.naturalWidth) {
-      drawSkinAvatar(canvas);
-    }
+    drawSkinAvatar(canvas);
 
   } else {
 
@@ -2194,6 +2910,9 @@ function openPlayerProfile(playerName) {
   document.getElementById("profile-role-stat").textContent =
     player.role;
 
+  document.getElementById("profile-territory").textContent =
+    player.territory;
+
   document.getElementById("profile-role").textContent =
     player.role === "Owner"
       ? "👑 OWNER"
@@ -2201,13 +2920,13 @@ function openPlayerProfile(playerName) {
         ? "⚒️ DEVELOPER"
         : "COMMUNITY PLAYER";
 
-  document.getElementById("profile-achievement-count").textContent =
-    player.achievements.length;
-
   document.getElementById("profile-achievements").textContent =
     player.achievements.length
       ? player.achievements.join(" • ")
-      : "No achievements have been added to this profile yet.";
+      : "No achievements have been added yet.";
+
+  document.getElementById("profile-achievement-count").textContent =
+    player.achievements.length;
 
   const progressWrap =
     document.getElementById("profile-progress-wrap");
@@ -2264,12 +2983,16 @@ function closePlayerProfile() {
 }
 
 
-/* LEADERBOARD */
+/* =================================
+   LEADERBOARD
+   ================================= */
 
 function renderLeaderboard() {
 
   const list = document.getElementById("leaderboard-list");
+
   const waiting = document.getElementById("waiting-players");
+
   const message = document.getElementById("leaderboard-message");
 
   const rankedPlayers = players
@@ -2298,6 +3021,7 @@ function renderLeaderboard() {
   for (let i = 0; i < 10; i++) {
 
     const player = rankedPlayers[i];
+
     const row = document.createElement("div");
 
     row.className = "leaderboard-row";
@@ -2404,7 +3128,9 @@ function renderLeaderboard() {
       const row = document.createElement("div");
 
       row.className = "waiting-player";
-      row.textContent = player.name + " — XP not entered";
+
+      row.textContent =
+        player.name + " — XP not entered";
 
       waiting.appendChild(row);
 
@@ -2415,7 +3141,9 @@ function renderLeaderboard() {
 }
 
 
-/* SNOWFALL */
+/* =================================
+   FALLING SNOW
+   ================================= */
 
 const snowContainer = document.getElementById("snowfall");
 
@@ -2438,7 +3166,9 @@ for (let i = 0; i < 42; i++) {
 }
 
 
-/* ADVENT CALENDAR */
+/* =================================
+   ADVENT CALENDAR
+   ================================= */
 
 const grid = document.getElementById("advent-grid");
 
@@ -2477,14 +3207,21 @@ const unlocked =
 messages.forEach((message,index) => {
 
   const day = index + 1;
+
   const button = document.createElement("button");
 
   button.className = "advent-day";
-  button.textContent = day > unlocked ? "🔒" : "🎁 " + day;
+
+  button.textContent =
+    day > unlocked ? "🔒" : "🎁 " + day;
+
   button.disabled = day > unlocked;
 
   button.addEventListener("click",() => {
-    document.getElementById("calendar-message").textContent = message;
+
+    document.getElementById("calendar-message").textContent =
+      message;
+
   });
 
   grid.appendChild(button);
@@ -2492,37 +3229,12 @@ messages.forEach((message,index) => {
 });
 
 
-/* COPY SERVER IP */
-
-function copyServerIP() {
-
-  const ip = "eclipse.shulker.com";
-  const message = document.getElementById("copy-message");
-
-  if (navigator.clipboard && window.isSecureContext) {
-
-    navigator.clipboard.writeText(ip)
-
-      .then(() => {
-        message.textContent = "✅ Server IP copied!";
-      })
-
-      .catch(() => {
-        message.textContent = "Server IP: " + ip;
-      });
-
-  } else {
-
-    message.textContent = "Server IP: " + ip;
-
-  }
-
-}
-
-
-/* BASE SUBMISSION PREVIEW */
+/* =================================
+   BASE SUBMISSION PREVIEW
+   ================================= */
 
 let submissionImageURL = null;
+
 let submissionDetailsText = "";
 
 document.getElementById("base-submission-form")
@@ -2552,21 +3264,32 @@ document.getElementById("base-submission-form")
       document.getElementById("submission-preview");
 
     if (!username || !title || !description || !file || !permission) {
-      status.textContent = "Please complete every field and choose your screenshot.";
+
+      status.textContent =
+        "Please complete every field and choose your screenshot.";
+
       preview.classList.add("open");
       return;
+
     }
 
     if (!file.type.startsWith("image/")) {
+
       status.textContent = "Please choose an image file.";
+
       preview.classList.add("open");
       return;
+
     }
 
     if (file.size > 8 * 1024 * 1024) {
-      status.textContent = "Your image is too large. Please choose an image under 8 MB.";
+
+      status.textContent =
+        "Your image is too large. Please choose an image under 8 MB.";
+
       preview.classList.add("open");
       return;
+
     }
 
     if (submissionImageURL) {
@@ -2575,8 +3298,9 @@ document.getElementById("base-submission-form")
 
     submissionImageURL = URL.createObjectURL(file);
 
-    document.getElementById("submission-image-preview").src =
-      submissionImageURL;
+    document.getElementById(
+      "submission-image-preview"
+    ).src = submissionImageURL;
 
     submissionDetailsText =
       "ECLIPSESMP BASE SUBMISSION\n\n" +
@@ -2586,11 +3310,12 @@ document.getElementById("base-submission-form")
       "Screenshot Filename: " + file.name + "\n\n" +
       "Please review this base for the EclipseSMP gallery.";
 
-    document.getElementById("submission-details").textContent =
-      submissionDetailsText;
+    document.getElementById(
+      "submission-details"
+    ).textContent = submissionDetailsText;
 
     status.textContent =
-      "Your submission preview is ready! Remember to send the original screenshot and copied details to staff.";
+      "Your submission preview is ready! Send the original screenshot and copied details to staff.";
 
     preview.classList.add("open");
 
@@ -2606,16 +3331,14 @@ document.getElementById("base-submission-form")
 
 async function copySubmissionDetails() {
 
-  if (!submissionDetailsText) {
-    return;
-  }
+  if (!submissionDetailsText) return;
 
   try {
 
     await navigator.clipboard.writeText(submissionDetailsText);
 
     document.getElementById("submission-status").textContent =
-      "✅ Submission details copied! Attach your screenshot when sending them to staff.";
+      "✅ Submission details copied! Attach your original screenshot when sending them to staff.";
 
   } catch (error) {
 
@@ -2627,16 +3350,52 @@ async function copySubmissionDetails() {
 }
 
 
-/* BASE GALLERY LIGHTBOX */
+/* =================================
+   COPY SERVER IP
+   ================================= */
+
+function copyServerIP() {
+
+  const ip = "eclipse.shulker.com";
+
+  const message =
+    document.getElementById("copy-message");
+
+  if (navigator.clipboard && window.isSecureContext) {
+
+    navigator.clipboard.writeText(ip)
+
+      .then(() => {
+        message.textContent = "✅ Server IP copied!";
+      })
+
+      .catch(() => {
+        message.textContent = "Server IP: " + ip;
+      });
+
+  } else {
+
+    message.textContent = "Server IP: " + ip;
+
+  }
+
+}
+
+
+/* =================================
+   GALLERY LIGHTBOX
+   ================================= */
 
 function openGalleryImage(imagePath,caption) {
 
   const lightbox =
     document.getElementById("gallery-lightbox");
 
-  document.getElementById("lightbox-image").src = imagePath;
+  document.getElementById("lightbox-image").src =
+    imagePath;
 
-  document.getElementById("lightbox-caption").textContent = caption;
+  document.getElementById("lightbox-caption").textContent =
+    caption;
 
   lightbox.classList.add("open");
 
@@ -2644,14 +3403,20 @@ function openGalleryImage(imagePath,caption) {
 
 function closeGalleryImage() {
 
-  document.getElementById("gallery-lightbox").classList.remove("open");
+  document.getElementById(
+    "gallery-lightbox"
+  ).classList.remove("open");
 
-  document.getElementById("lightbox-image").src = "";
+  document.getElementById(
+    "lightbox-image"
+  ).src = "";
 
 }
 
 
-/* LOAD WALKING CHARACTER */
+/* =================================
+   WALKING CHARACTER
+   ================================= */
 
 const characterCanvas =
   document.getElementById("skin_container");
@@ -2659,9 +3424,11 @@ const characterCanvas =
 if (window.skinview3d) {
 
   const viewer = new skinview3d.SkinViewer({
+
     canvas:characterCanvas,
     width:150,
     height:190
+
   });
 
   viewer.loadSkin("./eclips2x-skin.png")
@@ -2679,13 +3446,20 @@ if (window.skinview3d) {
     })
 
     .catch(error => {
-      console.error("Could not load Eclipse2x skin:",error);
+
+      console.error(
+        "Could not load Eclipse2x skin:",
+        error
+      );
+
     });
 
 }
 
 
-/* KEYBOARD CLOSE */
+/* =================================
+   KEYBOARD SHORTCUTS
+   ================================= */
 
 document.addEventListener("keydown",function(event) {
 
@@ -2697,8 +3471,12 @@ document.addEventListener("keydown",function(event) {
 });
 
 
-/* START LEADERBOARD */
+/* =================================
+   START WEBSITE FEATURES
+   ================================= */
 
+renderMap();
+renderTerritories();
 renderLeaderboard();
 
 </script>
