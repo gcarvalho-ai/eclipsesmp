@@ -141,7 +141,7 @@ nav a:hover {
   color:white;
 }
 
-/* WALKING MINECRAFT CHARACTER */
+/* WALKING CHARACTER */
 
 .walking-character {
   position:absolute;
@@ -214,7 +214,7 @@ h2 {
   margin-top:0;
 }
 
-/* PLAYER AVATARS */
+/* AVATARS */
 
 .avatar-frame {
   width:112px;
@@ -240,7 +240,6 @@ h2 {
 
 .avatar-head {
   display:block;
-  image-rendering:pixelated;
   image-rendering:crisp-edges;
 }
 
@@ -253,6 +252,31 @@ h2 {
   font-weight:bold;
   letter-spacing:1px;
   font-size:13px;
+}
+
+/* STAFF BADGES */
+
+.role-badge {
+  display:inline-block;
+  padding:7px 12px;
+  border-radius:7px;
+  background:#30233f;
+  border:1px solid #7252a8;
+  color:#d4baff;
+  font-weight:bold;
+  font-size:12px;
+}
+
+.owner-badge {
+  color:#ffd45e;
+  border-color:#a88642;
+  background:#40331c;
+}
+
+.developer-badge {
+  color:#83c9ff;
+  border-color:#3979a8;
+  background:#192d41;
 }
 
 /* RANK BADGES */
@@ -281,7 +305,174 @@ h2 {
   text-shadow:0 0 12px #a46bff;
 }
 
-/* PLAYER BASE GALLERY */
+/* OWNER AND DEVELOPER SPOTLIGHT */
+
+.spotlight-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:18px;
+}
+
+.spotlight-card {
+  text-align:center;
+  background:linear-gradient(145deg,#28213b,#171720);
+  border:1px solid #7252a8;
+  border-radius:16px;
+  padding:28px;
+  box-shadow:0 0 20px #a46bff14;
+}
+
+.owner-spotlight {
+  border-color:#c59b4e;
+}
+
+.spotlight-card h3 {
+  font-size:23px;
+  margin-bottom:10px;
+}
+
+.spotlight-card p {
+  color:#bbb;
+  line-height:1.6;
+}
+
+.spotlight-title {
+  color:var(--gold)!important;
+  font-weight:bold;
+  letter-spacing:2px;
+  font-size:12px;
+}
+
+/* LEADERBOARD */
+
+.leaderboard-card {
+  padding:22px;
+  overflow:hidden;
+}
+
+.leaderboard-intro {
+  color:#aaa;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.leaderboard-row {
+  display:grid;
+  grid-template-columns:55px minmax(110px,1fr) 110px 120px;
+  gap:12px;
+  align-items:center;
+  padding:15px 12px;
+  border-bottom:1px solid #393047;
+  min-height:72px;
+}
+
+.leaderboard-row:last-child {
+  border-bottom:0;
+}
+
+.leaderboard-row:hover {
+  background:#ffffff08;
+}
+
+.leaderboard-position {
+  font-size:20px;
+  font-weight:bold;
+  text-align:center;
+}
+
+.medal-gold {color:#ffd45e}
+.medal-silver {color:#d9dce8}
+.medal-bronze {color:#d99b65}
+
+.leaderboard-player {
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.leaderboard-role {
+  display:block;
+  color:#aaa;
+  font-size:11px;
+  margin-top:5px;
+}
+
+.leaderboard-xp {
+  text-align:right;
+  color:var(--gold);
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.leaderboard-rank {
+  text-align:center;
+}
+
+.leaderboard-empty {
+  opacity:.48;
+}
+
+.leaderboard-empty .leaderboard-player {
+  color:#aaa;
+  font-weight:normal;
+}
+
+.leaderboard-message {
+  background:#211d2d;
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:9px;
+  color:#c7b4e1;
+  margin-bottom:18px;
+  line-height:1.6;
+}
+
+.waiting-player {
+  padding:10px 12px;
+  border-bottom:1px solid #393047;
+  color:#ccc;
+}
+
+.waiting-player:last-child {
+  border-bottom:0;
+}
+
+.xp-bar {
+  height:8px;
+  background:#343044;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:9px;
+}
+
+.xp-bar-fill {
+  height:100%;
+  background:linear-gradient(90deg,#8054ca,#c29cff);
+  border-radius:20px;
+  transition:width .4s ease;
+}
+
+.xp-progress-label {
+  font-size:11px;
+  color:#aaa;
+  margin-top:5px;
+}
+
+.medal-guide {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:14px 0 20px;
+  color:#bbb;
+  font-size:13px;
+}
+
+.medal-guide span {
+  padding:7px 10px;
+  background:#252232;
+  border-radius:7px;
+}
+
+/* GALLERY */
 
 .gallery-image-link {
   display:block;
@@ -469,12 +660,26 @@ footer strong {
   to {background-position:300px 300px}
 }
 
-@media(max-width:600px) {
+@media(max-width:650px) {
   header {justify-content:center}
   nav {justify-content:center}
   .advent-grid {grid-template-columns:repeat(4,1fr)}
   .hero {min-height:450px;padding:90px 15px}
   #skin_container {width:110px;height:145px}
+
+  .leaderboard-row {
+    grid-template-columns:38px minmax(90px,1fr) 85px;
+    gap:7px;
+    padding:13px 5px;
+  }
+
+  .leaderboard-rank {
+    display:none;
+  }
+
+  .leaderboard-xp {
+    font-size:12px;
+  }
 }
 </style>
 </head>
@@ -489,6 +694,7 @@ footer strong {
   <nav>
     <a href="#about">About</a>
     <a href="#players">Players</a>
+    <a href="#leaderboard">Leaderboard</a>
     <a href="#ranks">Ranks</a>
     <a href="#gallery">Bases</a>
     <a href="#staff">Staff</a>
@@ -534,12 +740,11 @@ footer strong {
   <p class="section-sub">A world waiting to be discovered.</p>
 
   <div class="card">
-
     <h3>The EclipseSMP Experience</h3>
 
     <p>
-      EclipseSMP is a Minecraft survival community
-      built around adventure, creativity and friendship.
+      EclipseSMP is a Minecraft survival community built
+      around adventure, creativity and friendship.
     </p>
 
     <p>
@@ -551,7 +756,6 @@ footer strong {
       <span class="info-label">Our motto:</span>
       Build. Explore. Survive.
     </p>
-
   </div>
 
 </section>
@@ -568,7 +772,7 @@ footer strong {
 
   <div class="cards">
 
-    <!-- ECLIPSE2X OWNER -->
+    <!-- OWNER -->
 
     <div class="card">
 
@@ -577,55 +781,52 @@ footer strong {
           class="avatar-head"
           width="8"
           height="8"
-          role="img"
-          aria-label="Eclipse2x custom Minecraft avatar">
+          aria-label="Eclipse2x Minecraft skin">
         </canvas>
       </div>
 
       <h3>Eclipse2x</h3>
 
-      <p class="player-role">👑 ECLIPSE OWNER</p>
+      <p>
+        <span class="role-badge owner-badge">
+          👑 OWNER
+        </span>
+      </p>
 
       <p>Founder and owner of the kingdom.</p>
 
     </div>
 
-    <!-- REALJUICEJAMES DEVELOPER -->
+    <!-- DEVELOPER -->
 
     <div class="card">
 
       <div class="avatar-frame">
-
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
-          alt="realjuicejames Minecraft avatar"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-
-        <div class="player-icon" style="display:none">⚒️</div>
-
+          alt="realjuicejames Minecraft avatar">
       </div>
 
       <h3>realjuicejames</h3>
 
-      <p class="player-role">⚒️ DEVELOPER</p>
+      <p>
+        <span class="role-badge developer-badge">
+          ⚒️ DEVELOPER
+        </span>
+      </p>
 
       <p>Developer of EclipseSMP.</p>
 
     </div>
 
-    <!-- NUGGY54321 COMMUNITY PLAYER -->
+    <!-- COMMUNITY PLAYER -->
 
     <div class="card">
 
       <div class="avatar-frame">
-
         <img
           src="https://mc-heads.net/avatar/NUGGY54321/120"
-          alt="NUGGY54321 Minecraft avatar"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-
-        <div class="player-icon" style="display:none">⚒️</div>
-
+          alt="NUGGY54321 Minecraft avatar">
       </div>
 
       <h3>NUGGY54321</h3>
@@ -640,14 +841,117 @@ footer strong {
 
 </section>
 
-<!-- RANKS -->
+<!-- OWNER AND DEVELOPER SPOTLIGHT -->
+
+<section id="spotlight">
+
+  <h2>🌟 Kingdom Spotlight</h2>
+
+  <p class="section-sub">
+    Meet the people leading and building EclipseSMP.
+  </p>
+
+  <div class="spotlight-grid">
+
+    <div class="spotlight-card owner-spotlight">
+
+      <div class="avatar-frame">
+        <canvas
+          class="avatar-head"
+          width="8"
+          height="8"
+          aria-label="Eclipse2x Minecraft skin">
+        </canvas>
+      </div>
+
+      <p class="spotlight-title">👑 KINGDOM FOUNDER</p>
+
+      <h3>Eclipse2x</h3>
+
+      <span class="role-badge owner-badge">
+        OWNER
+      </span>
+
+      <p>
+        Founder and owner of EclipseSMP.
+        Leading the kingdom and its adventures.
+      </p>
+
+    </div>
+
+    <div class="spotlight-card">
+
+      <div class="avatar-frame">
+        <img
+          src="https://mc-heads.net/avatar/realjuicejames/120"
+          alt="realjuicejames Minecraft avatar">
+      </div>
+
+      <p class="spotlight-title">⚒️ KINGDOM BUILDER</p>
+
+      <h3>realjuicejames</h3>
+
+      <span class="role-badge developer-badge">
+        DEVELOPER
+      </span>
+
+      <p>
+        Developer of EclipseSMP,
+        helping build and improve the kingdom.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PLAYER LEADERBOARD -->
+
+<section id="leaderboard">
+
+  <h2>🏆 Top 10 Player Leaderboard</h2>
+
+  <p class="section-sub">
+    The highest XP earners of EclipseSMP.
+  </p>
+
+  <div class="card leaderboard-card">
+
+    <div class="leaderboard-intro">
+      Compete for the top positions, earn XP,
+      and climb the leaderboard.
+    </div>
+
+    <div class="medal-guide">
+      <span>🥇 1st Place</span>
+      <span>🥈 2nd Place</span>
+      <span>🥉 3rd Place</span>
+    </div>
+
+    <div id="leaderboard-message"
+      class="leaderboard-message">
+      XP scores have not been entered yet.
+      The leaderboard will rank players when their
+      real XP totals are added.
+    </div>
+
+    <div id="leaderboard-list"></div>
+
+    <div id="waiting-players"></div>
+
+  </div>
+
+</section>
+
+<!-- RANK PROGRESSION -->
 
 <section id="ranks">
 
-  <h2>🏆 Rank Progression</h2>
+  <h2>🏅 Rank Progression</h2>
 
   <p class="section-sub">
-    Climb the ranks and become a legend.
+    Earn XP and climb from Bronze to Eclipse.
   </p>
 
   <div class="cards">
@@ -706,7 +1010,7 @@ footer strong {
 
 </section>
 
-<!-- BASE GALLERY -->
+<!-- PLAYER BASES -->
 
 <section id="gallery">
 
@@ -783,14 +1087,17 @@ footer strong {
           class="avatar-head"
           width="8"
           height="8"
-          role="img"
-          aria-label="Eclipse2x custom Minecraft avatar">
+          aria-label="Eclipse2x Minecraft skin">
         </canvas>
       </div>
 
       <h3>Eclipse2x</h3>
 
-      <p class="player-role">👑 OWNER</p>
+      <p>
+        <span class="role-badge owner-badge">
+          👑 OWNER
+        </span>
+      </p>
 
       <p>Founder and owner of EclipseSMP.</p>
 
@@ -799,19 +1106,18 @@ footer strong {
     <div class="card">
 
       <div class="avatar-frame">
-
         <img
           src="https://mc-heads.net/avatar/realjuicejames/120"
-          alt="realjuicejames Minecraft avatar"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
-
-        <div class="player-icon" style="display:none">⚒️</div>
-
+          alt="realjuicejames Minecraft avatar">
       </div>
 
       <h3>realjuicejames</h3>
 
-      <p class="player-role">⚒️ DEVELOPER</p>
+      <p>
+        <span class="role-badge developer-badge">
+          ⚒️ DEVELOPER
+        </span>
+      </p>
 
       <p>Helps develop and improve EclipseSMP.</p>
 
@@ -834,25 +1140,16 @@ footer strong {
   <div class="cards">
 
     <div class="card hall-card">
-
       <div class="trophy">👑</div>
-
       <h3>Founding Legend</h3>
-
       <p>Eclipse2x</p>
-
       <p>Founder of EclipseSMP.</p>
-
     </div>
 
     <div class="card hall-card">
-
       <div class="trophy">🏅</div>
-
       <h3>More Legends</h3>
-
       <p>Future achievements will be celebrated here.</p>
-
     </div>
 
   </div>
@@ -895,11 +1192,8 @@ footer strong {
   <div class="card">
 
     <div class="rule">🤝 Respect everyone.</div>
-
     <div class="rule">🚫 No stealing or griefing.</div>
-
     <div class="rule">🛡️ No cheating or exploiting.</div>
-
     <div class="rule">🌍 Have fun and respect the world.</div>
 
   </div>
@@ -920,7 +1214,10 @@ footer strong {
 
     <p>Hosting: <strong>WiseHosting</strong></p>
 
-    <p>Server Address: <strong>eclipse.shulker.com</strong></p>
+    <p>
+      Server Address:
+      <strong>eclipse.shulker.com</strong>
+    </p>
 
     <p>Game Version: <strong>26.4.1</strong></p>
 
@@ -979,6 +1276,14 @@ footer strong {
     <p>
       Our rank progression uses XP milestones,
       from Bronze all the way to Eclipse.
+    </p>
+  </details>
+
+  <details>
+    <summary>How does the leaderboard work?</summary>
+    <p>
+      Players are ranked by their XP totals.
+      The top three receive gold, silver and bronze medals.
     </p>
   </details>
 
@@ -1044,11 +1349,249 @@ footer strong {
 
 <script>
 
+/* ===================================
+   ECLIPSESMP PLAYER DATA
+   ===================================
+
+   Enter a player's REAL XP total below.
+
+   Example:
+   xp: 250
+
+   Leave xp as null until their score is known.
+
+   The leaderboard sorts players automatically.
+*/
+
+const players = [
+
+  {
+    name:"Eclipse2x",
+    role:"Owner",
+    xp:null,
+    avatar:"skin"
+  },
+
+  {
+    name:"realjuicejames",
+    role:"Developer",
+    xp:null,
+    avatar:"online"
+  },
+
+  {
+    name:"NUGGY54321",
+    role:"Community Player",
+    xp:null,
+    avatar:"online"
+  }
+
+];
+
+
+/* RANK SYSTEM */
+
+const rankLevels = [
+
+  {name:"Bronze",xp:0,className:"rank-bronze"},
+  {name:"Silver",xp:100,className:"rank-silver"},
+  {name:"Gold",xp:250,className:"rank-gold"},
+  {name:"Platinum",xp:450,className:"rank-platinum"},
+  {name:"Diamond",xp:700,className:"rank-diamond"},
+  {name:"Emerald",xp:1000,className:"rank-emerald"},
+  {name:"Master",xp:1500,className:"rank-master"},
+  {name:"Champion",xp:2200,className:"rank-champion"},
+  {name:"Legend",xp:3000,className:"rank-legend"},
+  {name:"Eclipse",xp:4500,className:"rank-eclipse"}
+
+];
+
+function getRankInfo(xp) {
+
+  let current = rankLevels[0];
+  let next = null;
+
+  for (let i = 0; i < rankLevels.length; i++) {
+
+    if (xp >= rankLevels[i].xp) {
+      current = rankLevels[i];
+    }
+
+    if (xp < rankLevels[i].xp) {
+      next = rankLevels[i];
+      break;
+    }
+
+  }
+
+  return {current,next};
+
+}
+
+
+/* RENDER TOP 10 LEADERBOARD */
+
+function renderLeaderboard() {
+
+  const list =
+    document.getElementById("leaderboard-list");
+
+  const waiting =
+    document.getElementById("waiting-players");
+
+  const message =
+    document.getElementById("leaderboard-message");
+
+  const rankedPlayers = players
+    .filter(player =>
+      Number.isFinite(player.xp) && player.xp >= 0
+    )
+    .sort((a,b) =>
+      b.xp - a.xp ||
+      a.name.localeCompare(b.name)
+    );
+
+  const waitingPlayers = players.filter(player =>
+    !Number.isFinite(player.xp) || player.xp < 0
+  );
+
+  list.innerHTML = "";
+  waiting.innerHTML = "";
+
+  if (rankedPlayers.length === 0) {
+
+    message.textContent =
+      "No XP scores have been entered yet. " +
+      "Add real XP totals in the player data section " +
+      "of the JavaScript to activate the rankings.";
+
+  } else {
+
+    message.textContent =
+      rankedPlayers.length +
+      " player(s) currently have XP scores. " +
+      "The leaderboard is sorted from highest to lowest.";
+
+  }
+
+  for (let i = 0; i < 10; i++) {
+
+    const player = rankedPlayers[i];
+
+    const row = document.createElement("div");
+
+    row.className = "leaderboard-row";
+
+    if (!player) {
+
+      row.classList.add("leaderboard-empty");
+
+      row.innerHTML = `
+        <div class="leaderboard-position">${i + 1}</div>
+        <div class="leaderboard-player">
+          Open Player Slot
+          <span class="leaderboard-role">
+            Waiting for a player score
+          </span>
+        </div>
+        <div class="leaderboard-xp">—</div>
+        <div class="leaderboard-rank">—</div>
+      `;
+
+      list.appendChild(row);
+
+      continue;
+
+    }
+
+    const rank = getRankInfo(player.xp);
+
+    let medal = String(i + 1);
+    let medalClass = "";
+
+    if (i === 0) {
+      medal = "🥇";
+      medalClass = "medal-gold";
+    }
+
+    if (i === 1) {
+      medal = "🥈";
+      medalClass = "medal-silver";
+    }
+
+    if (i === 2) {
+      medal = "🥉";
+      medalClass = "medal-bronze";
+    }
+
+    const roleText =
+      player.role === "Owner"
+        ? "👑 OWNER"
+        : player.role === "Developer"
+          ? "⚒️ DEVELOPER"
+          : "COMMUNITY PLAYER";
+
+    row.innerHTML = `
+      <div class="leaderboard-position ${medalClass}">
+        ${medal}
+      </div>
+
+      <div class="leaderboard-player">
+        ${player.name}
+        <span class="leaderboard-role">${roleText}</span>
+      </div>
+
+      <div class="leaderboard-xp">
+        ${player.xp.toLocaleString()} XP
+      </div>
+
+      <div class="leaderboard-rank">
+        <span class="rank-badge ${rank.current.className}">
+          ${rank.current.name}
+        </span>
+      </div>
+    `;
+
+    list.appendChild(row);
+
+  }
+
+  if (waitingPlayers.length > 0) {
+
+    const heading = document.createElement("h3");
+
+    heading.textContent =
+      "Players Awaiting XP Scores";
+
+    heading.style.color = "var(--purple)";
+    heading.style.marginTop = "25px";
+
+    waiting.appendChild(heading);
+
+    waitingPlayers.forEach(player => {
+
+      const row = document.createElement("div");
+
+      row.className = "waiting-player";
+
+      row.textContent =
+        player.name + " — XP not entered";
+
+      waiting.appendChild(row);
+
+    });
+
+  }
+
+}
+
+
 /* CHRISTMAS ADVENT CALENDAR */
 
 const grid = document.getElementById("advent-grid");
 
 const messages = [
+
   "Welcome to the Christmas kingdom!",
   "May your adventures be legendary!",
   "Build something incredible today!",
@@ -1073,6 +1616,7 @@ const messages = [
   "Christmas is getting closer!",
   "One more sleep!",
   "MERRY CHRISTMAS FROM ECLIPSESMP!"
+
 ];
 
 const today = new Date();
@@ -1174,19 +1718,19 @@ function closeGalleryImage() {
 document.addEventListener("keydown",(event) => {
 
   if (event.key === "Escape") {
-
     closeGalleryImage();
-
   }
 
 });
 
 
-/* LOAD THE ACTUAL ECLIPSE2X AVATAR */
+/* LOAD YOUR CUSTOM ECLIPSE2X AVATAR */
 
 const avatarSkin = new Image();
 
 avatarSkin.onload = function() {
+
+  const scale = avatarSkin.naturalWidth / 64;
 
   document.querySelectorAll(".avatar-head").forEach(canvas => {
 
@@ -1196,17 +1740,19 @@ avatarSkin.onload = function() {
 
     ctx.clearRect(0,0,8,8);
 
-    // Base head front
+    // Base Minecraft head front
     ctx.drawImage(
       avatarSkin,
-      8,8,8,8,
+      8 * scale,8 * scale,
+      8 * scale,8 * scale,
       0,0,8,8
     );
 
-    // Outer head / hat front
+    // Outer head / hat layer
     ctx.drawImage(
       avatarSkin,
-      40,8,8,8,
+      40 * scale,8 * scale,
+      8 * scale,8 * scale,
       0,0,8,8
     );
 
@@ -1217,7 +1763,7 @@ avatarSkin.onload = function() {
 avatarSkin.onerror = function() {
 
   console.error(
-    "Could not load Eclipse2x skin. Check eclips2x-skin.png."
+    "Could not load eclips2x-skin.png"
   );
 
 };
@@ -1225,18 +1771,17 @@ avatarSkin.onerror = function() {
 avatarSkin.src = "./eclips2x-skin.png";
 
 
-/* LOAD THE WALKING ECLIPSE2X CHARACTER */
+/* LOAD WALKING MINECRAFT CHARACTER */
 
-const canvas = document.getElementById("skin_container");
+const canvas =
+  document.getElementById("skin_container");
 
 if (window.skinview3d) {
 
   const viewer = new skinview3d.SkinViewer({
 
     canvas:canvas,
-
     width:150,
-
     height:190
 
   });
@@ -1268,6 +1813,11 @@ if (window.skinview3d) {
     });
 
 }
+
+
+/* START THE LEADERBOARD */
+
+renderLeaderboard();
 
 </script>
 
