@@ -141,7 +141,7 @@ nav a:hover {
   color:white;
 }
 
-/* WALKING CHARACTER */
+/* WALKING MINECRAFT CHARACTER */
 
 .walking-character {
   position:absolute;
@@ -230,39 +230,22 @@ h2 {
   overflow:hidden;
 }
 
-.avatar-frame img {
+.avatar-frame img,
+.avatar-head {
   width:90px;
   height:90px;
   object-fit:contain;
   image-rendering:pixelated;
 }
 
-/* YOUR ACTUAL ECLIPSE2X SKIN */
-
 .avatar-head {
-  width:90px;
-  height:90px;
-  position:relative;
-  background:#493365;
+  display:block;
   image-rendering:pixelated;
+  image-rendering:crisp-edges;
 }
 
-.avatar-head::before,
-.avatar-head::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background-image:url("./eclips2x-skin.png");
-  background-size:800% 800%;
-  background-repeat:no-repeat;
-}
-
-.avatar-head::before {
-  background-position:14.2857% 14.2857%;
-}
-
-.avatar-head::after {
-  background-position:71.4286% 14.2857%;
+.player-icon {
+  font-size:35px;
 }
 
 .player-role {
@@ -270,11 +253,6 @@ h2 {
   font-weight:bold;
   letter-spacing:1px;
   font-size:13px;
-  text-transform:uppercase;
-}
-
-.player-icon {
-  font-size:35px;
 }
 
 /* RANK BADGES */
@@ -303,7 +281,7 @@ h2 {
   text-shadow:0 0 12px #a46bff;
 }
 
-/* BASE GALLERY */
+/* PLAYER BASE GALLERY */
 
 .gallery-image-link {
   display:block;
@@ -335,7 +313,7 @@ h2 {
   margin:12px 0 0;
 }
 
-/* IMAGE LIGHTBOX */
+/* LIGHTBOX */
 
 .lightbox {
   display:none;
@@ -556,6 +534,7 @@ footer strong {
   <p class="section-sub">A world waiting to be discovered.</p>
 
   <div class="card">
+
     <h3>The EclipseSMP Experience</h3>
 
     <p>
@@ -572,6 +551,7 @@ footer strong {
       <span class="info-label">Our motto:</span>
       Build. Explore. Survive.
     </p>
+
   </div>
 
 </section>
@@ -588,17 +568,18 @@ footer strong {
 
   <div class="cards">
 
-    <!-- OWNER -->
+    <!-- ECLIPSE2X OWNER -->
 
     <div class="card">
 
       <div class="avatar-frame">
-
-        <div class="avatar-head"
+        <canvas
+          class="avatar-head"
+          width="8"
+          height="8"
           role="img"
-          aria-label="Eclipse2x custom Minecraft skin">
-        </div>
-
+          aria-label="Eclipse2x custom Minecraft avatar">
+        </canvas>
       </div>
 
       <h3>Eclipse2x</h3>
@@ -609,7 +590,7 @@ footer strong {
 
     </div>
 
-    <!-- DEVELOPER -->
+    <!-- REALJUICEJAMES DEVELOPER -->
 
     <div class="card">
 
@@ -620,8 +601,7 @@ footer strong {
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
-        <div class="player-icon"
-          style="display:none">⚒️</div>
+        <div class="player-icon" style="display:none">⚒️</div>
 
       </div>
 
@@ -633,7 +613,7 @@ footer strong {
 
     </div>
 
-    <!-- COMMUNITY PLAYER -->
+    <!-- NUGGY54321 COMMUNITY PLAYER -->
 
     <div class="card">
 
@@ -644,8 +624,7 @@ footer strong {
           alt="NUGGY54321 Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
-        <div class="player-icon"
-          style="display:none">⚒️</div>
+        <div class="player-icon" style="display:none">⚒️</div>
 
       </div>
 
@@ -727,7 +706,7 @@ footer strong {
 
 </section>
 
-<!-- PLAYER BASES -->
+<!-- BASE GALLERY -->
 
 <section id="gallery">
 
@@ -743,9 +722,10 @@ footer strong {
 
       <h3>Eclips2x's Base</h3>
 
-      <button class="gallery-image-link"
+      <button
+        class="gallery-image-link"
         type="button"
-        onclick="openGalleryImage('base1.png','Eclips2x’s Base')">
+        onclick="openGalleryImage('base1.png','Eclips2x Base')">
 
         <img
           src="base1.png"
@@ -763,7 +743,8 @@ footer strong {
 
       <h3>Community Base</h3>
 
-      <button class="gallery-image-link"
+      <button
+        class="gallery-image-link"
         type="button"
         onclick="openGalleryImage('base2.png','Community Base')">
 
@@ -795,17 +776,16 @@ footer strong {
 
   <div class="cards">
 
-    <!-- OWNER -->
-
     <div class="card">
 
       <div class="avatar-frame">
-
-        <div class="avatar-head"
+        <canvas
+          class="avatar-head"
+          width="8"
+          height="8"
           role="img"
-          aria-label="Eclipse2x custom Minecraft skin">
-        </div>
-
+          aria-label="Eclipse2x custom Minecraft avatar">
+        </canvas>
       </div>
 
       <h3>Eclipse2x</h3>
@@ -816,8 +796,6 @@ footer strong {
 
     </div>
 
-    <!-- DEVELOPER -->
-
     <div class="card">
 
       <div class="avatar-frame">
@@ -827,8 +805,7 @@ footer strong {
           alt="realjuicejames Minecraft avatar"
           onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
 
-        <div class="player-icon"
-          style="display:none">⚒️</div>
+        <div class="player-icon" style="display:none">⚒️</div>
 
       </div>
 
@@ -939,31 +916,16 @@ footer strong {
 
     <h3>🐉 Join the Kingdom</h3>
 
-    <p>
-      Server Name:
-      <strong>EclipseSMP</strong>
-    </p>
+    <p>Server Name: <strong>EclipseSMP</strong></p>
 
-    <p>
-      Hosting:
-      <strong>WiseHosting</strong>
-    </p>
+    <p>Hosting: <strong>WiseHosting</strong></p>
 
-    <p>
-      Server Address:
-      <strong>eclipse.shulker.com</strong>
-    </p>
+    <p>Server Address: <strong>eclipse.shulker.com</strong></p>
 
-    <p>
-      Game Version:
-      <strong>26.4.1</strong>
-    </p>
+    <p>Game Version: <strong>26.4.1</strong></p>
 
-    <button class="main-button"
-      onclick="copyServerIP()">
-
+    <button class="main-button" onclick="copyServerIP()">
       📋 Copy Server IP
-
     </button>
 
     <p id="copy-message" aria-live="polite"></p>
@@ -1032,22 +994,23 @@ footer strong {
 
 <!-- IMAGE LIGHTBOX -->
 
-<div class="lightbox"
+<div
+  class="lightbox"
   id="gallery-lightbox"
   role="dialog"
   aria-modal="true"
   aria-label="Enlarged base screenshot"
   onclick="closeGalleryImage()">
 
-  <button class="lightbox-close"
+  <button
+    class="lightbox-close"
     type="button"
     onclick="closeGalleryImage()">
-
     ✕ Close
-
   </button>
 
-  <div class="lightbox-content"
+  <div
+    class="lightbox-content"
     onclick="event.stopPropagation()">
 
     <img
@@ -1219,10 +1182,52 @@ document.addEventListener("keydown",(event) => {
 });
 
 
-/* LOAD YOUR ACTUAL ECLIPS2X SKIN */
+/* LOAD THE ACTUAL ECLIPSE2X AVATAR */
 
-const canvas =
-  document.getElementById("skin_container");
+const avatarSkin = new Image();
+
+avatarSkin.onload = function() {
+
+  document.querySelectorAll(".avatar-head").forEach(canvas => {
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.imageSmoothingEnabled = false;
+
+    ctx.clearRect(0,0,8,8);
+
+    // Base head front
+    ctx.drawImage(
+      avatarSkin,
+      8,8,8,8,
+      0,0,8,8
+    );
+
+    // Outer head / hat front
+    ctx.drawImage(
+      avatarSkin,
+      40,8,8,8,
+      0,0,8,8
+    );
+
+  });
+
+};
+
+avatarSkin.onerror = function() {
+
+  console.error(
+    "Could not load Eclipse2x skin. Check eclips2x-skin.png."
+  );
+
+};
+
+avatarSkin.src = "./eclips2x-skin.png";
+
+
+/* LOAD THE WALKING ECLIPSE2X CHARACTER */
+
+const canvas = document.getElementById("skin_container");
 
 if (window.skinview3d) {
 
@@ -1267,4 +1272,4 @@ if (window.skinview3d) {
 </script>
 
 </body>
-</html
+</html>
