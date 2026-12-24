@@ -214,6 +214,44 @@ h2 {
   font-size:35px;
 }
 
+/* MINECRAFT PLAYER AVATARS */
+
+.avatar-frame {
+  width:112px;
+  height:112px;
+  margin:0 auto 18px;
+  padding:9px;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#493365,#171521);
+  border:2px solid #7252a8;
+  border-radius:16px;
+  box-shadow:0 0 18px #a46bff33;
+  overflow:hidden;
+}
+
+.avatar-frame img {
+  width:90px;
+  height:90px;
+  object-fit:contain;
+  image-rendering:pixelated;
+}
+
+.avatar-fallback {
+  width:100%;
+  height:100%;
+  display:none;
+  place-items:center;
+  font-size:48px;
+}
+
+.player-role {
+  color:var(--purple);
+  font-weight:bold;
+  letter-spacing:1px;
+  font-size:13px;
+}
+
 .rank-badge {
   display:inline-block;
   padding:9px 15px;
@@ -232,7 +270,6 @@ h2 {
 .rank-master {color:#ffe36b}
 .rank-champion {color:#ffb65e}
 .rank-legend {color:#f0b6ff}
-
 .rank-eclipse {
   color:#bd8cff;
   text-shadow:0 0 12px #a46bff;
@@ -458,6 +495,7 @@ footer strong {
 <section id="about">
   <h2>⚔️ Welcome to our Kingdom</h2>
   <p class="section-sub">A world waiting to be discovered.</p>
+
   <div class="card">
     <h3>The EclipseSMP Experience</h3>
     <p>EclipseSMP is a Minecraft survival community built around adventure, creativity and friendship.</p>
@@ -473,23 +511,42 @@ footer strong {
   <div class="cards">
 
     <div class="card">
-      <div class="player-icon">👑</div>
+      <div class="avatar-frame">
+        <img
+          src="https://mc-heads.net/avatar/Eclipse2x/120"
+          alt="Eclipse2x Minecraft avatar"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+        <div class="avatar-fallback">👑</div>
+      </div>
       <h3>Eclipse2x</h3>
-      <p class="info-label">ECLIPSE OWNER</p>
+      <p class="player-role">👑 ECLIPSE OWNER</p>
       <p>Founder and owner of the kingdom.</p>
     </div>
 
     <div class="card">
-      <div class="player-icon">⚒️</div>
+      <div class="avatar-frame">
+        <img
+          src="https://mc-heads.net/avatar/realjuicejames/120"
+          alt="realjuicejames Minecraft avatar"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+        <div class="avatar-fallback">⚒️</div>
+      </div>
       <h3>realjuicejames</h3>
-      <p class="info-label">DEVELOPER</p>
+      <p class="player-role">⚒️ DEVELOPER</p>
       <p>Developer of EclipseSMP.</p>
     </div>
 
     <div class="card">
-      <div class="player-icon">⚒️</div>
+      <div class="avatar-frame">
+        <img
+          src="https://mc-heads.net/avatar/NUGGY54321/120"
+          alt="NUGGY54321 Minecraft avatar"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+        <div class="avatar-fallback">⚒️</div>
+      </div>
       <h3>NUGGY54321</h3>
       <p>Community Player</p>
+      <p>A member of the EclipseSMP community.</p>
     </div>
 
   </div>
@@ -545,16 +602,28 @@ footer strong {
   <div class="cards">
 
     <div class="card">
-      <div class="player-icon">👑</div>
+      <div class="avatar-frame">
+        <img
+          src="https://mc-heads.net/avatar/Eclipse2x/120"
+          alt="Eclipse2x Minecraft avatar"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+        <div class="avatar-fallback">👑</div>
+      </div>
       <h3>Eclipse2x</h3>
-      <p class="info-label">OWNER</p>
+      <p class="player-role">👑 OWNER</p>
       <p>Founder and owner of EclipseSMP.</p>
     </div>
 
     <div class="card">
-      <div class="player-icon">⚒️</div>
+      <div class="avatar-frame">
+        <img
+          src="https://mc-heads.net/avatar/realjuicejames/120"
+          alt="realjuicejames Minecraft avatar"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+        <div class="avatar-fallback">⚒️</div>
+      </div>
       <h3>realjuicejames</h3>
-      <p class="info-label">DEVELOPER</p>
+      <p class="player-role">⚒️ DEVELOPER</p>
       <p>Helps develop and improve EclipseSMP.</p>
     </div>
 
